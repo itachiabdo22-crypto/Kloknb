@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#170f27">
+<meta name="description" content="حكاية صغيرة مليئة بالكلمات والنجوم والاعتذار الصادق.">
+<title>إلى حبيبتي الغالية ♡</title>
+<style>
+/* =========================================================
+   01. ألوان الموقع وإعداداته العامة
+   ========================================================= */
+:root {
+  color-scheme: dark;
+  --night: #170f27;
+  --night-2: #24132f;
+  --plum: #47233e;
+  --rose: #ff83ad;
+  --rose-light: #ffd8e6;
+  --rose-pale: #fff0f5;
+  --gold: #f7dca5;
+  --white: #fffaff;
+  --muted: #e8cfdd;
+  --glass: rgba(255,255,255,.105);
+  --glass-strong: rgba(255,255,255,.16);
+  --stroke: rgba(255,255,255,.22);
+  --shadow: 0 24px 70px rgba(0,0,0,.34);
+  --radius-xl: 30px;
+  --radius-lg: 22px;
+  --radius-md: 15px;
+  --ease: cubic-bezier(.2,.75,.25,1);
+  --page-width: 980px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--white);
+  background: var(--night);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+button:disabled { opacity: .45; cursor: not-allowed; }
+::selection { color: #321629; background: #ffc1d7; }
+
+/* =========================================================
+   02. الخلفيات والطبقات السينمائية
+   ========================================================= */
+#scene-background {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(194,91,145,.42), transparent 35%),
+    radial-gradient(circle at 82% 78%, rgba(81,66,153,.35), transparent 38%),
+    linear-gradient(135deg, #170f27, #48213d 58%, #17132d);
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.02);
+  transition: background-image 1s ease, filter 1s ease;
+}
+#scene-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8,5,18,.25), rgba(8,5,18,.56)),
+    radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.26));
+}
+#grain {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  opacity: .08;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+#particle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.particle {
+  position: absolute;
+  bottom: -50px;
+  color: rgba(255,220,235,.7);
+  user-select: none;
+  animation: float-up linear forwards;
+  filter: drop-shadow(0 0 8px rgba(255,160,200,.4));
+}
+@keyframes float-up {
+  0% { transform: translate3d(0,0,0) rotate(0deg) scale(.7); opacity: 0; }
+  12% { opacity: .8; }
+  80% { opacity: .6; }
+  100% { transform: translate3d(var(--drift),-115vh,0) rotate(260deg) scale(1.2); opacity: 0; }
+}
+.star-field { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+.twinkle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 2px rgba(255,255,255,.55);
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity: .25; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.6); }
+}
+
+/* =========================================================
+   03. الهيكل العام وشريط التنقل
+   ========================================================= */
+.site-shell {
+  width: min(var(--page-width), 92vw);
+  margin-inline: auto;
+  padding: 18px 0 130px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+}
+.brand {
+  color: var(--rose-light);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.glass-button {
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  padding: 10px 15px;
+  color: var(--white);
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(12px);
+  transition: transform .2s var(--ease), background .2s ease;
+}
+.glass-button:hover { transform: translateY(-2px); background: rgba(255,255,255,.18); }
+.progress-wrap {
+  height: 3px;
+  margin: 15px 0 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255,255,255,.13);
+}
+.progress-bar {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  transition: width .5s var(--ease);
+}
+.page-indicator {
+  text-align: center;
+  color: rgba(255,240,247,.6);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* =========================================================
+   04. البطاقات الزجاجية والعناوين
+   ========================================================= */
+.glass-card {
+  width: 100%;
+  padding: clamp(22px,5vw,52px);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-xl);
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+.hero {
+  min-height: 79vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.eyebrow {
+  color: var(--rose-light);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+.hero-title {
+  margin: 18px 0;
+  font-size: clamp(39px,8vw,76px);
+  line-height: 1.35;
+  text-shadow: 0 5px 32px rgba(255,123,171,.28);
+}
+.hero-title .heart { color: var(--rose); display: inline-block; animation: heartbeat 1.7s infinite; }
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  12% { transform: scale(1.16); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.1); }
+}
+.lead {
+  max-width: 690px;
+  margin: 0 auto 25px;
+  color: #f5dce7;
+  font-size: clamp(16px,3vw,21px);
+  line-height: 2;
+}
+.poetic-line {
+  color: #ffe4ee;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(20px,4vw,29px);
+  line-height: 1.9;
+}
+.section-page { display: none; animation: page-in .55s var(--ease); }
+.section-page.active { display: block; }
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(18px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.section-heading { margin: 35px 0 24px; text-align: center; }
+.section-heading h2 {
+  margin: 9px 0;
+  font-size: clamp(28px,5vw,44px);
+}
+.section-heading p { color: var(--muted); line-height: 1.9; }
+.story-text {
+  color: #fff8fb;
+  font-size: clamp(17px,3vw,21px);
+  line-height: 2.15;
+  white-space: pre-line;
+}
+.story-text.center { text-align: center; }
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+.primary-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 25px;
+  color: #39162a;
+  font-weight: 850;
+  background: linear-gradient(120deg, #ff6d9e, #ffc0d5);
+  box-shadow: 0 10px 28px rgba(255,105,157,.25);
+  transition: transform .2s var(--ease), box-shadow .2s ease;
+}
+.primary-button:hover { transform: translateY(-3px); box-shadow: 0 14px 35px rgba(255,105,157,.35); }
+.secondary-button {
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  padding: 13px 22px;
+  color: white;
+  background: rgba(255,255,255,.1);
+}
+
+/* =========================================================
+   05. الزخارف وصور Hello Kitty
+   ========================================================= */
+.kitty-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px auto;
+}
+.kitty-strip img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  padding: 4px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+  animation: kitty-bob 4s ease-in-out infinite;
+}
+.kitty-strip img:nth-child(2n) { animation-delay: .5s; }
+@keyframes kitty-bob {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+/* =========================================================
+   06. معرض الصور
+   ========================================================= */
+.gallery-frame {
+  overflow: hidden;
+  text-align: center;
+}
+.gallery-image-wrap {
+  position: relative;
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+  background: rgba(15,8,25,.28);
+  overflow: hidden;
+}
+.gallery-image {
+  display: block;
+  width: 100%;
+  max-height: 490px;
+  object-fit: contain;
+  transition: opacity .35s ease, transform .5s var(--ease);
+}
+.gallery-image.changing { opacity: .15; transform: scale(.97); }
+.gallery-caption {
+  min-height: 52px;
+  padding: 12px 5px;
+  color: var(--rose-light);
+  line-height: 1.9;
+}
+.gallery-count { color: rgba(255,255,255,.6); font-size: 12px; }
+.gallery-dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+.gallery-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+}
+.gallery-dot.active { width: 22px; border-radius: 10px; background: var(--rose); }
+
+/* =========================================================
+   07. بطاقات الرسائل
+   ========================================================= */
+.message-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 13px;
+}
+.message-card {
+  position: relative;
+  min-height: 155px;
+  padding: 18px;
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  color: white;
+  text-align: right;
+  background: linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.055));
+  overflow: hidden;
+  transition: transform .25s var(--ease), background .25s ease;
+}
+.message-card:hover { transform: translateY(-5px) rotate(-.4deg); background: rgba(255,255,255,.19); }
+.message-card::after {
+  content: "♡";
+  position: absolute;
+  left: 12px;
+  bottom: -15px;
+  color: rgba(255,190,214,.17);
+  font-size: 62px;
+}
+.message-card small { color: var(--gold); letter-spacing: 2px; }
+.message-card h3 { margin: 10px 0 7px; font-size: 18px; }
+.message-card p { margin: 0; color: #f3dce6; line-height: 1.7; font-size: 14px; }
+
+/* =========================================================
+   08. نافذة الرسائل واللغز
+   ========================================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(7,4,14,.82);
+  backdrop-filter: blur(10px);
+}
+.modal.hidden { display: none; }
+.modal-panel {
+  width: min(510px,100%);
+  padding: 28px;
+  border: 1px solid var(--stroke);
+  border-radius: 25px;
+  text-align: center;
+  background: linear-gradient(145deg,#39203d,#20152f);
+  box-shadow: var(--shadow);
+  animation: page-in .35s ease;
+}
+.modal-panel h3 { color: var(--rose-light); font-size: 25px; }
+.modal-panel p { line-height: 2; color: #fff4f8; white-space: pre-line; }
+.modal-close { margin-top: 12px; }
+.quiz-options { display: grid; gap: 10px; margin-top: 18px; }
+.quiz-option {
+  padding: 13px;
+  border: 1px solid var(--stroke);
+  border-radius: 15px;
+  color: white;
+  background: rgba(255,255,255,.09);
+}
+.quiz-option:hover { background: rgba(255,255,255,.17); }
+
+/* =========================================================
+   09. مشغل الموسيقى
+   ========================================================= */
+.music-dock {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: max(10px,env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: min(590px,calc(100% - 20px));
+  padding: 10px 13px;
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  background: rgba(25,14,39,.91);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.4);
+}
+.music-toggle {
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  border: 0;
+  border-radius: 50%;
+  color: #371529;
+  background: var(--rose);
+  font-weight: 900;
+}
+.music-meta { flex: 1; min-width: 0; }
+.music-meta strong { display: block; font-size: 13px; }
+.music-meta span {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.music-volume { width: 70px; accent-color: var(--rose); }
+.music-time { color: var(--muted); font-size: 10px; white-space: nowrap; }
+
+/* =========================================================
+   10. شريط التنقل السفلي
+   ========================================================= */
+.bottom-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 26px auto;
+}
+.nav-chip {
+  padding: 9px 13px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+  color: #f8dce7;
+  background: rgba(255,255,255,.07);
+  font-size: 12px;
+}
+.nav-chip:hover { background: rgba(255,255,255,.16); }
+
+/* =========================================================
+   11. التذييل وإمكانية الوصول
+   ========================================================= */
+.site-footer {
+  margin: 36px 0 20px;
+  color: rgba(255,235,244,.58);
+  text-align: center;
+  font-size: 12px;
+  line-height: 2;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 560px) {
+  .site-shell { width: 93vw; padding-top: 10px; }
+  .topbar { align-items: flex-start; }
+  .brand { max-width: 45%; line-height: 1.8; }
+  .glass-card { padding: 23px 18px; }
+  .music-volume { width: 48px; }
+  .music-time { display: none; }
+  .hero { min-height: 75vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="scene-background" aria-hidden="true"></div>
+<div id="scene-overlay" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div class="star-field" id="star-field" aria-hidden="true"></div>
+<div id="particle-layer" aria-hidden="true"></div>
+
+<div class="site-shell">
+  <header class="topbar">
+    <div class="brand">A LITTLE UNIVERSE · حكاية صغيرة</div>
+    <div class="top-actions">
+      <button class="glass-button" type="button" id="sound-shortcut">♫ الموسيقى</button>
+      <button class="glass-button" type="button" id="effects-toggle">✦ المؤثرات</button>
+    </div>
+  </header>
+
+  <div class="progress-wrap" aria-label="تقدم الرحلة">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+  <div class="page-indicator" id="page-indicator">رحلة صغيرة · 01</div>
+
+  <main id="main-content">
+    <section class="section-page active hero" id="page-home" data-scene="cover">
+      <div class="glass-card">
+        <div class="eyebrow">رسالة صغيرة… من القلب</div>
+        <h1 class="hero-title">إلى حبيبتي الغالية <span class="heart">♡</span></h1>
+        <p class="lead">حضّرت لكِ مساحة صغيرة، فيها كلمات وصور ونجوم وذكريات. خذي وقتكِ في اكتشافها، صفحةً بعد صفحة.</p>
+        <div class="poetic-line">«بعض الأشخاص يجعلون التفاصيل أجمل»</div>
+        <div class="kitty-strip" id="kitty-strip" aria-label="صور لطيفة"></div>
+        <div class="action-row">
+          <button class="primary-button" type="button" data-go="page-intro">ابدئي الحكاية ✦</button>
+          <button class="secondary-button" type="button" id="home-play">تشغيل الموسيقى ♫</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-page" id="page-intro" data-scene="castle">
+      <div class="section-heading">
+        <div class="eyebrow">01 — بداية الحكاية</div>
+        <h2>قبل أن تقرئي…</h2>
+        <p>كلمات أقولها بهدوء، من دون تبرير أو ضغط.</p>
+      </div>
+      <div class="glass-card story-text">حبيبتي الغالية،
+
+أحيانًا لا نعرف قيمة الكلمات إلا بعد أن تخرج، ولا نفهم أثرها إلا عندما نرى أنها آلمت شخصًا عزيزًا.
+
+أردت أن تصلكِ هذه الرسالة بهدوء، وأن تعرفي أن وراء كل كلمة مشاعر تستحق الاحترام.
+
+هذه الصفحات ليست امتحانًا ولا طلبًا لردّ معيّن؛ إنها فقط مساحة صغيرة أضع فيها ما أريد قوله بصدق.</div>
+      <div class="action-row"><button class="primary-button" data-go="page-portrait">تابعي ✧</button></div>
+    </section>
+
+    <section class="section-page" id="page-portrait" data-scene="stars">
+      <div class="section-heading">
+        <div class="eyebrow">02 — كلمات عنكِ</div>
+        <h2>يا حبيبتي الغالية…</h2>
+      </div>
+      <div class="glass-card story-text">فيكِ شيء يشبه هدوءَ المساء حين تخفّ ضوضاء العالم، وشيء يشبه أول ضوءٍ يلامس نافذة الصباح.
+
+ابتسامتكِ تفصيل صغير، لكنه قادر على أن يترك أثرًا جميلًا. وحضوركِ يجعل للحظات العادية معنى ألطف.
+
+لا أقول هذا لأبالغ في وصفكِ، بل لأن بعض الأشخاص يصعب أن تمرّ أسماؤهم في الذاكرة مرورًا عاديًا.
+
+أتمنى أن تصلكِ هذه الكلمات كما كُتبت: ببساطة، وصدق، واحترام.</div>
+      <div class="action-row"><button class="primary-button" data-go="page-poem">إلى القصيدة ♡</button></div>
+    </section>
+
+    <section class="section-page" id="page-poem" data-scene="island">
+      <div class="section-heading">
+        <div class="eyebrow">03 — أبيات لكِ</div>
+        <h2>قصيدة صغيرة</h2>
+        <p>كلمات من القلب، لا تدّعي الكمال.</p>
+      </div>
+      <div class="glass-card story-text center">يا زهرةً في الصبحِ فاحَ عبيرُها
+يا نجمةً في الليلِ زادَ سناها
+
+في ضحكةٍ منكِ الربيعُ كأنّهُ
+يمشي، ويتركُ في الدروبِ شذاها
+
+يا بسمةً تهدي السكينةَ للمدى
+وتضيءُ أيّامًا يطولُ مداها
+
+إن كان وصفُكِ في القصائدِ حائرًا
+فالقلبُ يعرفُ كيف يكتبُ معناها
+
+ما كلُّ حرفٍ في الجمالِ يفيكِ حقًّا
+فالحسنُ أوسعُ من حروفٍ حواها
+
+ولكِ اعتذارٌ صادقٌ من خاطري
+لا يبتغي إلا الصدقَ في فحواها</div>
+      <div class="action-row"><button class="primary-button" data-go="page-gallery">شاهدي الصور ✨</button></div>
+    </section>
+
+    <section class="section-page" id="page-gallery" data-scene="forest">
+      <div class="section-heading">
+        <div class="eyebrow">04 — عالم صغير</div>
+        <h2>ألوان ونجوم</h2>
+        <p>تنقّلي بين المشاهد التي وضعتِ ملفاتها في المجلد نفسه.</p>
+      </div>
+      <div class="glass-card gallery-frame">
+        <div class="gallery-image-wrap">
+          <img class="gallery-image" id="gallery-image" alt="مشهد من الحكاية">
+        </div>
+        <div class="gallery-caption" id="gallery-caption">مشهد من الحكاية</div>
+        <div class="gallery-count" id="gallery-count">1 / 15</div>
+        <div class="gallery-dots" id="gallery-dots"></div>
+        <div class="action-row">
+          <button class="secondary-button" type="button" id="gallery-prev">السابق</button>
+          <button class="primary-button" type="button" id="gallery-next">التالي</button>
+        </div>
+      </div>
+      <div class="action-row"><button class="primary-button" data-go="page-messages">بطاقات الرسائل ♡</button></div>
+    </section>
+
+    <section class="section-page" id="page-messages" data-scene="library">
+      <div class="section-heading">
+        <div class="eyebrow">05 — بطاقات صغيرة</div>
+        <h2>ثلاثون رسالة لكِ</h2>
+        <p>اختاري أي بطاقة لفتح رسالتها.</p>
+      </div>
+      <div class="message-grid" id="message-grid"></div>
+      <div class="action-row"><button class="primary-button" data-go="page-quiz">لعبة صغيرة ✦</button></div>
+    </section>
+
+    <section class="section-page" id="page-quiz" data-scene="moon">
+      <div class="section-heading">
+        <div class="eyebrow">06 — استراحة لطيفة</div>
+        <h2>ثلاثة أسئلة خفيفة</h2>
+        <p>ليست هناك إجابة صحيحة أو خاطئة؛ إنها مجرد لعبة صغيرة.</p>
+      </div>
+      <div class="glass-card">
+        <div id="quiz-area">
+          <h3 id="quiz-question">ما المشهد الذي تحبينه أكثر؟</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <p id="quiz-feedback" class="story-text center" aria-live="polite"></p>
+        </div>
+        <div class="action-row">
+          <button class="secondary-button" type="button" id="quiz-reset">إعادة اللعبة</button>
+          <button class="primary-button" type="button" data-go="page-apology">الرسالة الأهم</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-page" id="page-apology" data-scene="rain">
+      <div class="section-heading">
+        <div class="eyebrow">07 — بلا ألغاز</div>
+        <h2>أنا آسف</h2>
+      </div>
+      <div class="glass-card story-text">أعرف أنني أخطأت عندما رفعت صوتي وقلت كلامًا جارحًا. لم يكن من حقّي أن أوجّه إليكِ ذلك الكلام، مهما كانت اللحظة أو سبب الغضب.
+
+لا أريد أن أبرّر ما حدث، ولا أن أطلب منكِ نسيانه. أريد فقط أن أتحمّل مسؤوليتي عنه، وأن أقول لكِ إنني آسف بصدق.
+
+أنتِ تستحقين الاحترام في كل الظروف، حتى في لحظات الاختلاف. وإذا كنتِ تحتاجين إلى وقت أو مساحة، فسأحترم ذلك.
+
+شكرًا لأنكِ قرأتِ رسالتي حتى النهاية.</div>
+      <div class="action-row"><button class="primary-button" data-go="page-final">آخر صفحة ♡</button></div>
+    </section>
+
+    <section class="section-page hero" id="page-final" data-scene="cover">
+      <div class="glass-card">
+        <div class="eyebrow">THE END…</div>
+        <h1 class="hero-title">لكِ كل الاحترام <span class="heart">♡</span></h1>
+        <p class="lead">لا يلزمكِ ردّ الآن. أتمنى لكِ أيامًا هادئة وجميلة، أيًّا كان قراركِ.</p>
+        <div class="poetic-line">«بعض الكلمات الصادقة لا تحتاج إلى ضجيج»</div>
+        <div class="action-row">
+          <button class="secondary-button" type="button" id="restart">إعادة الرحلة ↺</button>
+          <button class="primary-button" type="button" id="final-note">ملاحظة أخيرة 💌</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="التنقل بين الصفحات">
+    <button class="nav-chip" data-go="page-home">البداية</button>
+    <button class="nav-chip" data-go="page-poem">القصيدة</button>
+    <button class="nav-chip" data-go="page-gallery">الصور</button>
+    <button class="nav-chip" data-go="page-messages">الرسائل</button>
+    <button class="nav-chip" data-go="page-apology">الاعتذار</button>
+  </nav>
+
+  <footer class="site-footer">
+    صُنعت هذه الصفحة بعناية · حبيبتي الغالية ♡<br>
+    خذي وقتكِ، ولا يوجد أي ضغط للرد.
+  </footer>
+</div>
+
+<div class="music-dock" role="group" aria-label="مشغل الموسيقى">
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="تشغيل الموسيقى">▶</button>
+  <div class="music-meta">
+    <strong>موسيقى الحكاية</strong>
+    <span id="music-status">اضغطي تشغيل للاستماع</span>
+  </div>
+  <span class="music-time" id="music-time">--:--</span>
+  <input class="music-volume" id="music-volume" type="range" min="0" max="1" step=".05" value=".65" aria-label="مستوى الصوت">
+</div>
+<audio id="audio-player" preload="metadata" loop></audio>
+
+<div class="modal hidden" id="message-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-panel">
+    <div style="font-size:34px" aria-hidden="true">💌</div>
+    <h3 id="modal-title">رسالة صغيرة</h3>
+    <p id="modal-body"></p>
+    <button class="secondary-button modal-close" id="modal-close" type="button">إغلاق</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   12. إعدادات ملفات الصور
+   ========================================================= */
+const IMAGE_EXTENSIONS = ["", ".jpg", ".jpeg", ".png", ".webp", ".JPG", ".PNG"];
+const GALLERY_SCENES = [
+  { file: "cover", caption: "غلاف الحكاية — بداية هادئة." },
+  { file: "castle", caption: "مكان يشبه الحكايات الخيالية." },
+  { file: "forest", caption: "طريق هادئ بين الأشجار." },
+  { file: "island", caption: "جزيرة صغيرة بعيدة عن الضجيج." },
+  { file: "library", caption: "مكتبة تختبئ فيها الحكايات." },
+  { file: "stars", caption: "سماء واسعة مليئة بالنجوم." },
+  { file: "kitty1", caption: "تفصيل لطيف يضيف ابتسامة." },
+  { file: "kitty2", caption: "رسمة لطيفة بألوان هادئة." },
+  { file: "kitty3", caption: "لحظة صغيرة من عالم كرتوني." },
+  { file: "kitty4", caption: "صورة لطيفة من مجموعتك." },
+  { file: "kitty5", caption: "ألوان ونجوم وشيء من المرح." },
+  { file: "kitty6", caption: "رسمة مرحة من ملفاتك." },
+  { file: "Kitty8", caption: "مشهد لطيف يختتم معرض الصور." },
+  { file: "forest", caption: "عودة إلى هدوء الطبيعة." },
+  { file: "stars", caption: "وآخر المشاهد: سماء لا تنتهي." }
+];
+const KITTY_FILES = ["kitty1", "kitty2", "kitty3", "kitty4", "kitty5", "kitty6", "Kitty8"];
+
+/* =========================================================
+   13. بطاقات الرسائل — ثلاثون نصًا مستقلًا
+   ========================================================= */
+const MESSAGES = [
+  ["تفصيل جميل", "بعض التفاصيل الصغيرة تبقى في الذاكرة أكثر مما نتوقع."],
+  ["ابتسامتك", "هناك ابتسامات لا تحتاج إلى شرح؛ يكفي أنها تجعل اللحظة ألطف."],
+  ["حضورك", "وجود بعض الأشخاص يترك في المكان أثرًا جميلًا حتى بعد رحيلهم."],
+  ["كلمة طيبة", "أتمنى أن تصلكِ الكلمات الطيبة في كل يوم، لأنكِ تستحقينها."],
+  ["يا وردة", "يا وردةً بين الزهور تفتحت، يا نجمةً في ليل قلبي أشرقت."],
+  ["ذكرى", "ليست كل الذكريات كبيرة؛ أحيانًا موقف صغير يكفي ليبقى طويلًا."],
+  ["تقدير", "أنتِ إنسانة تستحق أن تُعامَل بلطف واحترام، دائمًا."],
+  ["اعتذار", "أنا آسف على الكلام الذي جرحكِ، ولا أبحث له عن عذر."],
+  ["مساحة", "لا أطلب منكِ ردًا سريعًا؛ خذي الوقت الذي تحتاجينه."],
+  ["أمنية", "أتمنى لكِ راحة القلب، والفرح، وأيامًا تشبه أجمل أحلامكِ."],
+  ["نجمة", "لو كان للهدوء لون، لكان لون سماء صافية تلمع فيها النجوم."],
+  ["صباح", "أتمنى أن يبدأ صباحكِ بابتسامة، وأن ينتهي يومكِ براحة."],
+  ["مساء", "للمساء هدوء جميل، وأتمنى أن يكون في قلبكِ مثله."],
+  ["قصيدة", "بعض الجمال لا تصفه القصائد، مهما ازدانت القوافي."],
+  ["ورد", "الورد جميل، لكن أجمل ما فيه أنه يذكّرنا باللطف."],
+  ["قمر", "في الليل قمر واحد، وفي السماء نجوم كثيرة، ولكل منها ضوء."],
+  ["حكاية", "لكل إنسان حكاية، وأتمنى أن تكون صفحات حكايتكِ مليئة بالخير."],
+  ["احترام", "الاحترام ليس كلمة تُقال؛ إنه الطريقة التي نعامل بها الآخرين."],
+  ["صدق", "أجمل الكلمات هي التي لا تحتاج إلى مبالغة كي تكون صادقة."],
+  ["هدوء", "أتمنى أن تجدي في أيامكِ مساحة هادئة تشبه قلبكِ حين يطمئن."],
+  ["فرح", "أتمنى لكِ فرحًا بسيطًا يأتي دون موعد ويظل طويلًا."],
+  ["سماء", "كلما اتسعت السماء، تذكّرنا أن أمامنا دائمًا أفقًا جديدًا."],
+  ["أمل", "حتى الأيام العادية قد تخبئ لحظة جميلة لم نكن ننتظرها."],
+  ["قلب", "القلب الطيب يستحق كلمات طيبة ومعاملة تليق به."],
+  ["لحن", "بعض اللحظات تشبه لحنًا هادئًا يبقى في الذاكرة."],
+  ["زهرة", "تفتّح الزهور يذكّرنا بأن لكل شيء وقته الجميل."],
+  ["امتنان", "شكرًا على كل لحظة لطيفة، وعلى كل ذكرى جميلة."],
+  ["أمان", "أتمنى أن تشعري دائمًا بالأمان والاحترام في كل مكان."],
+  ["دعاء", "أتمنى لكِ الخير والتوفيق وراحة البال أينما كنتِ."],
+  ["آخر بطاقة", "هذه البطاقة لا تحمل طلبًا؛ فقط أمنية صادقة بأن تكون أيامكِ أجمل."]
+];
+
+/* =========================================================
+   14. خلفيات الصفحات
+   ========================================================= */
+const PAGE_BACKGROUNDS = {
+  "page-home": "cover",
+  "page-intro": "castle",
+  "page-portrait": "stars",
+  "page-poem": "island",
+  "page-gallery": "forest",
+  "page-messages": "library",
+  "page-quiz": "stars",
+  "page-apology": "rain",
+  "page-final": "cover"
+};
+
+/* =========================================================
+   15. أدوات مساعدة للملفات
+   ========================================================= */
+function tryImage(baseName, onSuccess, onFailure) {
+  let attempt = 0;
+  const image = new Image();
+
+  function loadNext() {
+    if (attempt >= IMAGE_EXTENSIONS.length) {
+      if (typeof onFailure === "function") onFailure();
+      return;
+    }
+    image.src = baseName + IMAGE_EXTENSIONS[attempt];
+    attempt += 1;
+  }
+
+  image.onload = function () {
+    if (typeof onSuccess === "function") onSuccess(image.src);
+  };
+
+  image.onerror = loadNext;
+  loadNext();
+}
+
+function setBackground(baseName) {
+  if (baseName === "rain") {
+    document.getElementById("scene-background").style.backgroundImage =
+      "radial-gradient(circle at 20% 20%,rgba(100,120,170,.45),transparent 35%),linear-gradient(135deg,#10182e,#30203e 60%,#17132d)";
+    return;
+  }
+
+  tryImage(baseName, function (source) {
+    document.getElementById("scene-background").style.backgroundImage =
+      'linear-gradient(130deg,rgba(25,20,45,.62),rgba(84,36,66,.42)),url("' + source + '")';
+  }, function () {
+    document.getElementById("scene-background").style.backgroundImage =
+      "radial-gradient(circle at 20% 20%,rgba(194,91,145,.42),transparent 35%),linear-gradient(135deg,#170f27,#48213d 58%,#17132d)";
+  });
+}
+
+/* =========================================================
+   16. النجوم والجسيمات المتحركة
+   ========================================================= */
+function createStars() {
+  const root = document.getElementById("star-field");
+  const fragment = document.createDocumentFragment();
+
+  for (let index = 0; index < 90; index += 1) {
+    const star = document.createElement("span");
+    star.className = "twinkle";
+    star.style.left = (Math.random() * 100) + "%";
+    star.style.top = (Math.random() * 100) + "%";
+    star.style.animationDelay = (Math.random() * 4) + "s";
+    star.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+    fragment.appendChild(star);
+  }
+
+  root.appendChild(fragment);
+}
+
+let effectsEnabled = true;
+let particleTimer = null;
+
+function createParticle() {
+  if (!effectsEnabled) return;
+
+  const root = document.getElementById("particle-layer");
+  const particle = document.createElement("span");
+  const symbols = ["♡", "✦", "✧", "❀", "·"];
+  const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+
+  particle.className = "particle";
+  particle.textContent = symbol;
+  particle.style.left = (Math.random() * 100) + "%";
+  particle.style.fontSize = (12 + Math.random() * 19) + "px";
+  particle.style.setProperty("--drift", ((Math.random() * 150) - 75) + "px");
+  particle.style.animationDuration = (9 + Math.random() * 9) + "s";
+
+  root.appendChild(particle);
+  window.setTimeout(function () {
+    particle.remove();
+  }, 19000);
+}
+
+function startParticles() {
+  if (particleTimer !== null) window.clearInterval(particleTimer);
+  particleTimer = window.setInterval(createParticle, 950);
+}
+
+/* =========================================================
+   17. التنقل بين الصفحات وتحديث التقدم
+   ========================================================= */
+const PAGE_ORDER = [
+  "page-home",
+  "page-intro",
+  "page-portrait",
+  "page-poem",
+  "page-gallery",
+  "page-messages",
+  "page-quiz",
+  "page-apology",
+  "page-final"
+];
+
+function updateProgress(pageId) {
+  const index = PAGE_ORDER.indexOf(pageId);
+  const safeIndex = index < 0 ? 0 : index;
+  const percentage = ((safeIndex + 1) / PAGE_ORDER.length) * 100;
+
+  document.getElementById("progress-bar").style.width = percentage + "%";
+  document.getElementById("page-indicator").textContent =
+    "رحلة صغيرة · " + String(safeIndex + 1).padStart(2, "0") +
+    " / " + String(PAGE_ORDER.length).padStart(2, "0");
+}
+
+function showPage(pageId) {
+  const target = document.getElementById(pageId);
+  if (!target) return;
+
+  document.querySelectorAll(".section-page").forEach(function (page) {
+    page.classList.remove("active");
+  });
+
+  target.classList.add("active");
+  setBackground(PAGE_BACKGROUNDS[pageId] || "stars");
+  updateProgress(pageId);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-go]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    showPage(button.getAttribute("data-go"));
+  });
+});
+
+document.querySelectorAll(".nav-chip").forEach(function (button) {
+  button.addEventListener("click", function () {
+    showPage(button.getAttribute("data-go"));
+  });
+});
+
+/* =========================================================
+   18. صور Hello Kitty في الصفحة الأولى
+   ========================================================= */
+function buildKittyStrip() {
+  const root = document.getElementById("kitty-strip");
+
+  KITTY_FILES.forEach(function (fileName) {
+    const image = document.createElement("img");
+    image.alt = "زينة لطيفة";
+    image.loading = "lazy";
+    image.onerror = function () {
+      image.remove();
+    };
+    image.src = fileName;
+    root.appendChild(image);
+  });
+}
+
+/* =========================================================
+   19. معرض الصور والتنقل داخله
+   ========================================================= */
+let galleryIndex = 0;
+
+function buildGalleryDots() {
+  const root = document.getElementById("gallery-dots");
+  root.innerHTML = "";
+
+  GALLERY_SCENES.forEach(function (_, index) {
+    const dot = document.createElement("button");
+    dot.className = "gallery-dot" + (index === galleryIndex ? " active" : "");
+    dot.type = "button";
+    dot.setAttribute("aria-label", "عرض الصورة " + (index + 1));
+    dot.addEventListener("click", function () {
+      galleryIndex = index;
+      showGalleryImage();
+    });
+    root.appendChild(dot);
+  });
+}
+
+function showGalleryImage() {
+  const scene = GALLERY_SCENES[galleryIndex];
+  const image = document.getElementById("gallery-image");
+  const caption = document.getElementById("gallery-caption");
+  const count = document.getElementById("gallery-count");
+
+  image.classList.add("changing");
+  caption.textContent = scene.caption;
+  count.textContent = (galleryIndex + 1) + " / " + GALLERY_SCENES.length;
+
+  tryImage(scene.file, function (source) {
+    image.src = source;
+    image.alt = scene.caption;
+    image.style.display = "block";
+    image.classList.remove("changing");
+  }, function () {
+    image.style.display = "none";
+    caption.textContent = scene.caption + " (أضيفي ملف الصورة إلى المجلد لعرضه)";
+    image.classList.remove("changing");
+  });
+
+  buildGalleryDots();
+}
+
+function moveGallery(direction) {
+  galleryIndex = (galleryIndex + direction + GALLERY_SCENES.length) % GALLERY_SCENES.length;
+  showGalleryImage();
+}
+
+document.getElementById("gallery-prev").addEventListener("click", function () {
+  moveGallery(-1);
+});
+document.getElementById("gallery-next").addEventListener("click", function () {
+  moveGallery(1);
+});
+
+/* =========================================================
+   20. إنشاء بطاقات الرسائل وفتح النوافذ
+   ========================================================= */
+function openMessage(title, body) {
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modal-body").textContent = body;
+  document.getElementById("message-modal").classList.remove("hidden");
+}
+
+function closeMessage() {
+  document.getElementById("message-modal").classList.add("hidden");
+}
+
+document.getElementById("modal-close").addEventListener("click", closeMessage);
+document.getElementById("message-modal").addEventListener("click", function (event) {
+  if (event.target === this) closeMessage();
+});
+
+function buildMessageCards() {
+  const root = document.getElementById("message-grid");
+  const fragment = document.createDocumentFragment();
+
+  MESSAGES.forEach(function (message, index) {
+    const card = document.createElement("button");
+    const number = String(index + 1).padStart(2, "0");
+
+    card.type = "button";
+    card.className = "message-card";
+    card.innerHTML =
+      "<small>رسالة " + number + "</small>" +
+      "<h3></h3><p></p>";
+
+    card.querySelector("h3").textContent = message[0];
+    card.querySelector("p").textContent = message[1];
+
+    card.addEventListener("click", function () {
+      openMessage(message[0], message[1]);
+    });
+
+    fragment.appendChild(card);
+  });
+
+  root.appendChild(fragment);
+}
+
+/* =========================================================
+   21. لعبة الأسئلة الخفيفة
+   ========================================================= */
+const QUIZ = [
+  {
+    question: "أي مشهد يبدو لكِ أكثر هدوءًا؟",
+    options: ["سماء مليئة بالنجوم", "حديقة خضراء", "شاطئ وقت الغروب"],
+    replies: [
+      "اختيار جميل؛ للنجوم سحر هادئ.",
+      "الطبيعة تمنح اللحظات بساطة جميلة.",
+      "الغروب يذكّرنا بجمال النهايات الهادئة."
+    ]
+  },
+  {
+    question: "أي كلمة تحبين أن ترافق يومكِ؟",
+    options: ["الطمأنينة", "الفرح", "الأمل"],
+    replies: [
+      "أتمنى أن ترافقكِ الطمأنينة دائمًا.",
+      "أتمنى أن تجدي أسبابًا كثيرة للفرح.",
+      "الأمل نافذة جميلة نحو الغد."
+    ]
+  },
+  {
+    question: "ما نوع الهدية التي تحمل معنى؟",
+    options: ["رسالة مكتوبة", "صورة لذكرى", "كلمات صادقة"],
+    replies: [
+      "الرسائل تبقى لأنها تحمل صوت كاتبها.",
+      "الصور تحفظ لحظات نحب تذكّرها.",
+      "الكلمات الصادقة لا تحتاج إلى زينة كثيرة."
+    ]
+  }
+];
+
+let quizIndex = 0;
+
+function renderQuiz() {
+  const item = QUIZ[quizIndex];
+  const question = document.getElementById("quiz-question");
+  const options = document.getElementById("quiz-options");
+  const feedback = document.getElementById("quiz-feedback");
+
+  question.textContent = item.question;
+  options.innerHTML = "";
+  feedback.textContent = "";
+
+  item.options.forEach(function (option, index) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quiz-option";
+    button.textContent = option;
+
+    button.addEventListener("click", function () {
+      feedback.textContent = item.replies[index];
+      Array.from(options.children).forEach(function (child) {
+        child.disabled = true;
+      });
+
+      window.setTimeout(function () {
+        quizIndex = (quizIndex + 1) % QUIZ.length;
+        renderQuiz();
+      }, 1900);
+    });
+
+    options.appendChild(button);
+  });
+}
+
+document.getElementById("quiz-reset").addEventListener("click", function () {
+  quizIndex = 0;
+  renderQuiz();
+});
+
+/* =========================================================
+   22. مشغل الموسيقى
+   ========================================================= */
+const audio = document.getElementById("audio-player");
+const musicToggle = document.getElementById("music-toggle");
+const musicStatus = document.getElementById("music-status");
+const musicVolume = document.getElementById("music-volume");
+const musicTime = document.getElementById("music-time");
+
+const AUDIO_CANDIDATES = [
+  "music.mp3",
+  "music.m4a",
+  "music.wav",
+  "music.aac"
+];
+
+let audioCandidateIndex = 0;
+let musicPlaying = false;
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "--:--";
+  const minutes = Math.floor(seconds / 60);
+  const remainder = Math.floor(seconds % 60);
+  return String(minutes).padStart(2, "0") + ":" + String(remainder).padStart(2, "0");
+}
+
+function loadAudioCandidate() {
+  if (audioCandidateIndex >= AUDIO_CANDIDATES.length) {
+    musicStatus.textContent = "لم أجد ملف الموسيقى؛ ضعي music.mp3 بجانب الصفحة.";
+    return;
+  }
+
+  audio.src = AUDIO_CANDIDATES[audioCandidateIndex];
+  audio.load();
+}
+
+audio.addEventListener("error", function () {
+  audioCandidateIndex += 1;
+  loadAudioCandidate();
+});
+
+audio.addEventListener("play", function () {
+  musicPlaying = true;
+  musicToggle.textContent = "Ⅱ";
+  musicToggle.setAttribute("aria-label", "إيقاف مؤقت");
+  musicStatus.textContent = "الموسيقى تعمل الآن ♫";
+});
+
+audio.addEventListener("pause", function () {
+  musicPlaying = false;
+  musicToggle.textContent = "▶";
+  musicToggle.setAttribute("aria-label", "تشغيل الموسيقى");
+  if (audio.currentTime > 0) musicStatus.textContent = "الموسيقى متوقفة مؤقتًا";
+});
+
+audio.addEventListener("timeupdate", function () {
+  musicTime.textContent = formatTime(audio.currentTime);
+});
+
+audio.addEventListener("loadedmetadata", function () {
+  musicStatus.textContent = "ملف الموسيقى جاهز للتشغيل";
+});
+
+audio.volume = Number(musicVolume.value);
+
+musicVolume.addEventListener("input", function () {
+  audio.volume = Number(musicVolume.value);
+});
+
+async function toggleMusic() {
+  if (musicPlaying) {
+    audio.pause();
+    return;
+  }
+
+  try {
+    await audio.play();
+  } catch (error) {
+    musicStatus.textContent = "تأكدي من وجود music.mp3 بجانب ملف الموقع.";
+  }
+}
+
+musicToggle.addEventListener("click", toggleMusic);
+document.getElementById("home-play").addEventListener("click", toggleMusic);
+document.getElementById("sound-shortcut").addEventListener("click", toggleMusic);
+
+/* =========================================================
+   23. زر تشغيل وإيقاف المؤثرات
+   ========================================================= */
+document.getElementById("effects-toggle").addEventListener("click", function () {
+  effectsEnabled = !effectsEnabled;
+  this.textContent = effectsEnabled ? "✦ المؤثرات" : "✧ المؤثرات متوقفة";
+
+  if (effectsEnabled) {
+    startParticles();
+  } else {
+    if (particleTimer !== null) window.clearInterval(particleTimer);
+    document.getElementById("particle-layer").innerHTML = "";
+  }
+});
+
+/* =========================================================
+   24. الصفحة الأخيرة وإعادة الرحلة
+   ========================================================= */
+document.getElementById("restart").addEventListener("click", function () {
+  showPage("page-home");
+  galleryIndex = 0;
+  showGalleryImage();
+  quizIndex = 0;
+  renderQuiz();
+});
+
+document.getElementById("final-note").addEventListener("click", function () {
+  openMessage(
+    "ملاحظة أخيرة",
+    "شكرًا لأنكِ منحتِ هذه الكلمات بعضًا من وقتكِ. أتمنى أن تصلكِ كما كُتبت: باعتذار صادق، ومن دون أي انتظار أو ضغط."
+  );
+});
+
+/* =========================================================
+   25. تهيئة الموقع عند فتحه
+   ========================================================= */
+function initializeSite() {
+  createStars();
+  startParticles();
+  buildKittyStrip();
+  buildMessageCards();
+  renderQuiz();
+  showGalleryImage();
+  setBackground("cover");
+  updateProgress("page-home");
+  loadAudioCandidate();
+}
+
+initializeSite();
+</script>
+</body>
+</html>
