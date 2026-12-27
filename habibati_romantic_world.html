@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091f">
+<title>عالمك الوردي ♡</title>
+<style>
+/* ============================================================
+   عالمك الوردي — موقع رومانسي مرح، وليس صفحة اعتذار
+   ملف مستقل: HTML + CSS + JavaScript
+   ============================================================ */
+:root{
+ --night:#10091f;--night2:#1b1030;--pink:#ff8db8;--pink2:#ffd1e2;
+ --lav:#c4a9ff;--gold:#ffe1a6;--mint:#a8eadc;--white:#fff9ff;
+ --soft:#d9cce4;--glass:rgba(255,255,255,.075);--stroke:rgba(255,255,255,.15);
+ --shadow:0 25px 80px rgba(0,0,0,.35);--radius:25px;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;color:var(--white);font-family:Tahoma,Arial,sans-serif;
+ line-height:1.85;overflow-x:hidden;
+ background:radial-gradient(ellipse at 12% 12%,rgba(255,141,184,.19),transparent 31rem),
+ radial-gradient(ellipse at 88% 28%,rgba(196,169,255,.17),transparent 33rem),
+ linear-gradient(145deg,#0b0714,var(--night) 52%,#1b102b);
+}
+body.light-theme{--night:#27172d;--glass:rgba(255,255,255,.13)}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit}
+::selection{color:#27172d;background:var(--pink2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sky-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;
+ box-shadow:0 0 10px #fff;animation:twinkle 3.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.18;transform:scale(.7)}50%{opacity:.95;transform:scale(1.4)}}
+.float-symbol{position:absolute;bottom:-60px;color:rgba(255,141,184,.5);
+ animation:floatUp linear forwards;text-shadow:0 0 20px rgba(255,141,184,.25)}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}
+ 12%{opacity:.8}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 25px rgba(255,141,184,.12)}
+ 50%{box-shadow:0 0 55px rgba(255,141,184,.28)}}
+@keyframes enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.page{position:relative;z-index:1}
+.container{width:min(var(--max),calc(100% - 36px));margin-inline:auto}
+.section{padding:86px 0;scroll-margin-top:90px}
+.heading{max-width:780px;text-align:center;margin:0 auto 35px}
+.kicker{color:var(--gold);font-size:.88rem;letter-spacing:.06em}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:1.2;margin-bottom:20px}
+h2{font-size:clamp(1.9rem,4.5vw,3.1rem);line-height:1.35;margin-bottom:12px}
+h3{line-height:1.45}
+.lead{color:var(--soft);font-size:clamp(1rem,2vw,1.2rem)}
+.muted{color:var(--soft)}
+.gradient{color:transparent;background:linear-gradient(100deg,#fff,var(--pink2),var(--lav),var(--gold));
+ background-clip:text;-webkit-background-clip:text}
+.rule{width:94px;height:3px;border-radius:99px;margin:20px auto;
+ background:linear-gradient(90deg,var(--pink),var(--lav),var(--gold))}
+.glass{border:1px solid var(--stroke);background:var(--glass);backdrop-filter:blur(18px);
+ box-shadow:var(--shadow);border-radius:var(--radius)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;
+ border-radius:999px;border:1px solid var(--stroke);color:var(--white);
+ background:rgba(255,255,255,.07);text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.14)}
+.btn-primary{color:#2b1730;border:0;font-weight:800;background:linear-gradient(110deg,var(--pink2),var(--gold))}
+.btn-small{padding:8px 14px;font-size:.9rem}
+.btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.center{text-align:center}
+.progress{position:fixed;inset:0 0 auto;height:4px;z-index:100}
+.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--pink),var(--lav),var(--gold))}
+header{position:sticky;top:0;z-index:60;background:rgba(12,7,22,.78);
+ border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:blur(20px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900}
+.logo-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;
+ color:#2a1530;background:linear-gradient(135deg,var(--pink),var(--lav));font-size:1.4rem}
+nav{display:flex;align-items:center;gap:4px}
+nav a{padding:8px 10px;border-radius:999px;color:var(--soft);text-decoration:none;font-size:.9rem}
+nav a:hover,nav a.active{color:#fff;background:rgba(255,255,255,.1)}
+.header-actions{display:flex;gap:8px}
+.circle{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--stroke);
+ border-radius:50%;color:#fff;background:var(--glass)}
+.menu{display:none}
+.hero{min-height:86vh;display:grid;align-items:center;padding:65px 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+.hero-copy{animation:enter .9s ease both}
+.hero-copy .lead{max-width:660px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}
+.hero-art{min-height:420px;display:grid;place-items:center;position:relative}
+.orbit{width:min(370px,78vw);aspect-ratio:1;display:grid;place-items:center;position:relative;
+ border:1px solid rgba(255,255,255,.2);border-radius:50%;animation:glow 5s infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:9%;border:1px dashed rgba(255,141,184,.4);
+ border-radius:50%;transform:scaleX(1.35) rotate(27deg)}
+.orbit:after{inset:20%;border-color:rgba(196,169,255,.4);transform:scaleX(1.45) rotate(-31deg)}
+.moon{width:49%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
+ color:#70416f;font-size:clamp(4rem,10vw,6rem);
+ background:radial-gradient(circle at 32% 25%,#fff3d7,#ffb8d3 47%,#a88bd6 82%);
+ box-shadow:0 0 75px rgba(255,141,184,.3);animation:float 5s infinite}
+.orbit-tag{position:absolute;padding:7px 13px;border:1px solid var(--stroke);border-radius:99px;
+ background:rgba(20,10,34,.88);color:var(--soft);font-size:.82rem}
+.tag1{top:8%;right:0}.tag2{bottom:13%;left:-2%}.tag3{bottom:1%;right:34%}
+.gift-strip{max-width:940px;margin:auto;padding:22px;display:grid;grid-template-columns:auto 1fr auto;
+ align-items:center;gap:18px}
+.gift-icon{width:60px;height:60px;display:grid;place-items:center;border-radius:20px;
+ background:linear-gradient(135deg,rgba(255,141,184,.25),rgba(196,169,255,.25));font-size:2rem}
+.gift-strip p{margin:0;color:var(--soft)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.wish-card{padding:22px;min-height:175px;transition:.2s}
+.wish-card:hover{transform:translateY(-5px)}
+.wish-card p{color:var(--soft);margin:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.photo{overflow:hidden;border:1px solid var(--stroke);border-radius:21px;background:var(--glass);cursor:pointer;transition:.2s}
+.photo:hover{transform:translateY(-5px);border-color:var(--pink)}
+.photo-visual{min-height:225px;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(circle at 25% 25%,rgba(255,141,184,.25),transparent 55%),
+ linear-gradient(145deg,rgba(196,169,255,.17),rgba(255,255,255,.025))}
+.photo-visual img{display:block;width:100%;height:225px;object-fit:cover}
+.photo-placeholder{text-align:center;padding:20px;color:var(--soft)}
+.photo-placeholder b{display:block;color:var(--pink2)}
+.photo-caption{padding:13px 15px}.photo-caption small{color:var(--soft)}
+.lightbox{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:22px;
+ background:rgba(5,3,12,.94);backdrop-filter:blur(12px)}
+.lightbox.open{display:grid}
+.lightbox-content{max-width:950px;width:100%;text-align:center}
+.lightbox img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:18px}
+.lightbox-close{position:absolute;top:18px;left:18px}
+.search-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.search{width:min(370px,100%);padding:12px 17px;border:1px solid var(--stroke);border-radius:99px;
+ outline:none;color:#fff;background:rgba(255,255,255,.07)}
+.message-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.message{min-height:160px;padding:20px;text-align:center;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;transition:.2s}
+.message:hover{transform:translateY(-4px);background:rgba(255,255,255,.12)}
+.message small{color:var(--gold)}
+.message h3{color:var(--pink2);margin:6px 0}
+.message p{color:var(--soft);margin:0}
+.random-note{max-width:780px;min-height:220px;margin:auto;padding:30px;text-align:center;
+ display:grid;align-content:center;justify-items:center}
+.random-note .heart{font-size:2.4rem}
+.random-note h3{color:var(--pink2);font-size:1.5rem}
+.random-note p{color:var(--soft);font-size:1.1rem}
+.memory{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.memory button{min-height:105px;border:1px solid var(--stroke);border-radius:17px;color:#fff;
+ background:linear-gradient(145deg,rgba(255,141,184,.16),rgba(196,169,255,.14));font-size:2rem}
+.memory button.open,.memory button.done{color:#31182e;background:linear-gradient(135deg,var(--pink2),var(--gold))}
+.memory button.done{opacity:.7}
+.stats{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
+.stat{padding:7px 14px;border:1px solid var(--stroke);border-radius:99px;color:var(--soft);background:var(--glass)}
+.catch-area{max-width:760px;height:320px;margin:auto;position:relative;overflow:hidden;
+ border:1px solid var(--stroke);border-radius:22px;
+ background:radial-gradient(circle at 50% 20%,rgba(196,169,255,.17),transparent 45%),
+ linear-gradient(145deg,rgba(255,141,184,.09),rgba(255,255,255,.025))}
+.target{position:absolute;width:50px;height:50px;display:grid;place-items:center;border:0;border-radius:50%;
+ color:#32192f;background:linear-gradient(135deg,var(--pink2),var(--gold));font-size:1.5rem}
+.catch-instruction{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+ color:var(--soft);padding:20px;pointer-events:none}
+.wheel-wrap{display:grid;justify-items:center;gap:16px}
+.wheel{width:min(285px,75vw);aspect-ratio:1;border:8px solid #fff;border-radius:50%;
+ background:conic-gradient(#ff9fbd 0 45deg,#c2a8ff 45deg 90deg,#ffe0a5 90deg 135deg,
+ #9fe2d6 135deg 180deg,#ffb6ce 180deg 225deg,#b9a4f2 225deg 270deg,
+ #f6d49b 270deg 315deg,#9bd9d1 315deg 360deg);
+ position:relative;transition:transform 3.2s cubic-bezier(.12,.72,.12,1);box-shadow:var(--shadow)}
+.wheel:after{content:"♡";position:absolute;inset:38%;display:grid;place-items:center;border-radius:50%;
+ color:#56314d;background:#fff6fb;font-size:2rem}
+.pointer{width:0;height:0;border-inline:16px solid transparent;border-bottom:25px solid var(--gold);
+ filter:drop-shadow(0 3px 3px #0005);margin-bottom:-17px;z-index:1}
+.result{min-height:35px;text-align:center;color:var(--gold)}
+.quiz-box{max-width:780px;margin:auto;padding:27px}
+.quiz-progress{height:7px;border-radius:99px;background:#ffffff1c;overflow:hidden;margin-bottom:20px}
+.quiz-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--pink),var(--lav))}
+.quiz-answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quiz-answers button{padding:12px 14px;text-align:right;border:1px solid var(--stroke);
+ border-radius:13px;color:#fff;background:#ffffff0c}
+.quiz-answers button:hover,.quiz-answers button.chosen{border-color:var(--pink);background:#ff8db826}
+.quiz-result{min-height:36px;color:var(--gold);margin-top:12px}
+.wish-box{max-width:760px;margin:auto;padding:25px;text-align:center}
+.wish-entry{display:flex;gap:10px;margin:18px 0}
+.wish-entry input{flex:1;min-width:0;padding:12px 15px;border:1px solid var(--stroke);
+ border-radius:13px;color:#fff;background:#ffffff0c}
+.wish-list{display:grid;gap:8px;text-align:right}
+.wish-row{display:flex;justify-content:space-between;align-items:center;gap:10px;
+ padding:10px 13px;border:1px solid var(--stroke);border-radius:12px;background:#ffffff08}
+.wish-row button{border:0;color:var(--pink2);background:none}
+.envelope-area{display:grid;justify-items:center;gap:18px}
+.envelope{width:min(350px,85vw);height:225px;position:relative;cursor:pointer}
+.env-back{position:absolute;inset:0;border-radius:14px;background:linear-gradient(135deg,#b86b9a,#765aab);
+ box-shadow:var(--shadow)}
+.env-paper{position:absolute;left:7%;right:7%;bottom:8%;height:80%;padding:15px;display:grid;
+ place-items:center;border-radius:9px;color:#53324f;background:#fff3f7;text-align:center;transition:.7s}
+.env-flap{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 58%);
+ background:linear-gradient(135deg,#f2a7c7,#bd8bc9);transform-origin:top;transition:.7s}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.envelope.open .env-paper{transform:translateY(-68px)}
+.music-box{max-width:800px;margin:auto;padding:24px;display:flex;align-items:center;gap:17px}
+.disc{width:74px;height:74px;flex:0 0 74px;display:grid;place-items:center;border-radius:50%;
+ color:#442444;background:conic-gradient(var(--pink),var(--lav),var(--gold),var(--mint),var(--pink));font-size:2rem}
+.disc.playing{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music-copy{flex:1;min-width:0}.music-copy p{margin:0;color:var(--soft);font-size:.9rem}
+.music-actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;padding:55px 0 85px;color:var(--soft)}
+footer .heart{font-size:2rem;color:var(--pink)}
+.toast{position:fixed;right:50%;bottom:22px;z-index:300;max-width:calc(100% - 30px);
+ padding:11px 18px;border-radius:99px;color:#2c1730;background:#fff0f7;box-shadow:var(--shadow);
+ opacity:0;pointer-events:none;transform:translate(50%,20px);transition:.25s;text-align:center}
+.toast.show{opacity:1;transform:translate(50%,0)}
+.back-top{position:fixed;left:18px;bottom:18px;z-index:45;opacity:0;pointer-events:none;transition:.2s}
+.back-top.visible{opacity:1;pointer-events:auto}
+.soft-divider{height:1px;margin:48px 0;background:linear-gradient(90deg,transparent,var(--stroke),transparent)}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;text-align:center}.hero-copy .lead{margin-inline:auto}
+ .hero-buttons{justify-content:center}.hero-art{min-height:340px}
+ nav{display:none;position:absolute;top:68px;right:18px;left:18px;padding:12px;
+ flex-direction:column;align-items:stretch;border:1px solid var(--stroke);border-radius:18px;background:#1b1030}
+ nav.open{display:flex}nav a{text-align:center}.menu{display:grid}
+}
+@media(max-width:650px){
+ .section{padding:62px 0}.cards3{grid-template-columns:repeat(2,1fr)}
+ .gallery,.message-grid{grid-template-columns:repeat(2,1fr)}
+ .gift-strip{grid-template-columns:1fr;text-align:center;justify-items:center}
+ .music-box{flex-wrap:wrap}.music-actions{width:100%}.music-actions .btn{flex:1}
+}
+@media(max-width:470px){
+ .gallery,.message-grid,.cards3{grid-template-columns:1fr}
+ .memory{grid-template-columns:repeat(3,1fr)}.memory button{min-height:85px}
+ .quiz-answers{grid-template-columns:1fr}.wish-entry{flex-direction:column}
+ .hero{min-height:auto;padding-top:55px}.hero-art{min-height:295px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;
+ animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media print{
+ #sky,header,.progress,.back-top,.toast,.btn,.lightbox{display:none!important}
+ body{color:#222;background:#fff}.glass,.photo{color:#222;background:#fff;box-shadow:none}
+ .muted,.lead{color:#555}.section{padding:25px 0}
+}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<div class="progress"><span id="progressFill"></span></div>
+<div class="page">
+<header>
+ <div class="container header-inner">
+  <a class="logo" href="#home"><span class="logo-mark">♡</span><span>عالمك الوردي</span></a>
+  <nav id="nav">
+   <a href="#home">البداية</a><a href="#gallery">الألبوم</a><a href="#messages">كلمات جميلة</a>
+   <a href="#games">الألعاب</a><a href="#wishes">الأمنيات</a><a href="#music">الموسيقى</a>
+  </nav>
+  <div class="header-actions">
+   <button class="circle" id="theme" aria-label="تغيير الألوان">☾</button>
+   <button class="circle menu" id="menu" aria-label="القائمة" aria-expanded="false">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-copy">
+   <span class="kicker">✦ هدية صغيرة مليئة بالألوان ✦</span>
+   <h1><span class="gradient">إلى حبيبتي الغالية</span><br>أهلاً بكِ في عالمك الجميل</h1>
+   <p class="lead">هنا مساحة صنعت لتكون مليئة بالضحكات، والألعاب الخفيفة، والكلمات الجميلة، والنجوم، والمفاجآت الصغيرة. أتمنى أن تجعلك هذه الجولة تبتسمين.</p>
+   <div class="hero-buttons">
+    <a class="btn btn-primary" href="#games">لنبدأ المرح ✨</a>
+    <button class="btn" id="surpriseTop">فاجئيني برسالة ♡</button>
+   </div>
+   <p class="muted">خذي جولتك براحتك، واختاري ما يعجبك من الألعاب والبطاقات.</p>
+  </div>
+  <div class="hero-art">
+   <div class="orbit"><span class="orbit-tag tag1">ضحكة اليوم</span><span class="orbit-tag tag2">أمنية جميلة</span>
+    <span class="orbit-tag tag3">♡ لكِ</span><div class="moon">♡</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="container">
+ <div class="glass gift-strip">
+  <div class="gift-icon">🎁</div>
+  <div><h3>هذه الصفحة هدية صغيرة لكِ</h3><p>كل زاوية فيها مفاجأة، وكل لعبة فيها لحظة مرح. اختاري ما تحبينه واستمتعي.</p></div>
+  <a class="btn btn-primary" href="#surprise">اكتشفي المفاجأة</a>
+ </div>
+</section>
+
+<section class="section" id="surprise">
+ <div class="container">
+  <div class="heading"><span class="kicker">01 / رسالة عشوائية</span><h2>افتحي نافذة الكلمات الجميلة</h2><div class="rule"></div>
+   <p class="lead">كل ضغطة تختار لكِ رسالة مختلفة من مجموعة الكلمات.</p></div>
+  <article class="glass random-note">
+   <div class="heart">💗</div><h3 id="randomTitle">رسالة صغيرة لكِ</h3>
+   <p id="randomText">أتمنى أن يحمل يومك شيئاً جميلاً يشبه قلبك.</p>
+   <small id="randomCount" class="muted">من بين الرسائل</small>
+   <div class="btn-row"><button class="btn btn-primary" id="nextMessage">رسالة أخرى ♡</button>
+    <button class="btn" id="copyMessage">نسخ الرسالة</button></div>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="gallery">
+ <div class="container">
+  <div class="heading"><span class="kicker">02 / معرض الصور</span><h2>ألبوم اللحظات اللطيفة</h2><div class="rule"></div>
+   <p class="lead">اضغطي على أي صورة لتكبيرها. الصور تُقرأ من المجلد نفسه الذي يوجد فيه ملف الموقع.</p></div>
+  <div class="gallery" id="galleryGrid"></div>
+  <p class="muted center">إذا لم تظهر صورة، تحققي من اسمها وامتدادها كما هما في مدير الملفات.</p>
+ </div>
+</section>
+
+<section class="section" id="messages">
+ <div class="container">
+  <div class="heading"><span class="kicker">03 / مكتبة الكلمات</span><h2>مئة بطاقة من الكلام الجميل</h2><div class="rule"></div>
+   <p class="lead">ابحثي عن كلمة تحبينها، أو تصفحي البطاقات واحدة تلو الأخرى.</p></div>
+  <div class="search-row">
+   <input class="search" id="search" type="search" placeholder="ابحثي في البطاقات..." aria-label="البحث في البطاقات">
+   <button class="btn btn-small" id="clearSearch">عرض الكل</button>
+   <button class="btn btn-small" id="randomCard">اختيار عشوائي</button>
+  </div>
+  <div class="message-grid" id="messageGrid"></div>
+  <p class="muted center" id="messageCount"></p>
+ </div>
+</section>
+
+<section class="section" id="wishes">
+ <div class="container">
+  <div class="heading"><span class="kicker">04 / أمنيات لكِ</span><h2>ست أمنيات من القلب</h2><div class="rule"></div></div>
+  <div class="cards3">
+   <article class="glass wish-card"><div>🌷</div><h3>فرح كثير</h3><p>أتمنى أن تكون أيامك مليئة بالأشياء التي تحبينها.</p></article>
+   <article class="glass wish-card"><div>🌙</div><h3>راحة وهدوء</h3><p>أتمنى أن تجدي دائماً وقتاً لنفسك ولراحتك.</p></article>
+   <article class="glass wish-card"><div>📚</div><h3>نجاح وتفوق</h3><p>كل التوفيق في دراستك وأحلامك وخطواتك القادمة.</p></article>
+   <article class="glass wish-card"><div>🦋</div><h3>مغامرات جميلة</h3><p>أتمنى أن تكتشفي أماكن وأشياء جديدة تسعدك.</p></article>
+   <article class="glass wish-card"><div>✨</div><h3>أحلام تتحقق</h3><p>لتصبح أمنياتك الجميلة واقعاً خطوة بعد خطوة.</p></article>
+   <article class="glass wish-card"><div>🍓</div><h3>لحظات حلوة</h3><p>أتمنى أن تجدي في كل يوم سبباً جديداً للابتسام.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="games">
+ <div class="container">
+  <div class="heading"><span class="kicker">05 / وقت اللعب</span><h2>هيا نلعب! 🎮</h2><div class="rule"></div>
+   <p class="lead">ثلاث ألعاب صغيرة لتغيير الجو وإضافة بعض المرح.</p></div>
+  <div class="heading"><h3>اللعبة الأولى: ذاكرة القلوب</h3><p class="muted">اكشفي البطاقات وابحثي عن كل زوج متشابه.</p></div>
+  <div class="stats"><span class="stat">الحركات: <b id="moves">0</b></span>
+   <span class="stat">الأزواج: <b id="pairs">0</b> / 6</span>
+   <button class="btn btn-small" id="restartMemory">إعادة اللعبة</button></div>
+  <div class="memory" id="memory"></div><p class="center muted" id="memoryStatus">بالتوفيق! اكتشفي الأزواج الستة.</p>
+  <div class="soft-divider"></div>
+  <div class="heading"><h3>اللعبة الثانية: التقطي النجوم</h3>
+   <p class="muted">اضغطي على النجمة التي تظهر داخل الساحة واجمعي أكبر عدد خلال 20 ثانية.</p></div>
+  <div class="stats"><span class="stat">النقاط: <b id="score">0</b></span>
+   <span class="stat">الوقت: <b id="time">20</b> ثانية</span><button class="btn btn-small" id="startCatch">ابدئي اللعب</button></div>
+  <div class="catch-area" id="catchArea"><div class="catch-instruction" id="catchInstruction">اضغطي «ابدئي اللعب» ثم التقطي النجوم ✨</div></div>
+  <div class="soft-divider"></div>
+  <div class="heading"><h3>اللعبة الثالثة: عجلة المفاجآت</h3><p class="muted">أديري العجلة لتحصلي على فكرة لطيفة أو أمنية جميلة.</p></div>
+  <div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"></div>
+   <button class="btn btn-primary" id="spin">أديري العجلة 🎡</button><p class="result" id="wheelResult">بانتظار المفاجأة...</p></div>
+ </div>
+</section>
+
+<section class="section" id="quiz">
+ <div class="container">
+  <div class="heading"><span class="kicker">06 / اختيارات مرحة</span><h2>اختبار الذوق اللطيف</h2><div class="rule"></div>
+   <p class="lead">عشر جولات قصيرة، اختاري الإجابة التي تحبينها أكثر.</p></div>
+  <div class="glass quiz-box">
+   <div class="quiz-progress"><span id="quizBar"></span></div>
+   <p class="muted" id="quizStep">السؤال 1 من 10</p><div class="quiz-question" id="question"></div>
+   <div class="quiz-answers" id="answers"></div><p class="quiz-result" id="quizResult"></p>
+   <div class="btn-row"><button class="btn" id="restartQuiz">إعادة الاختبار</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="wishBox">
+ <div class="container">
+  <div class="heading"><span class="kicker">07 / صندوق الأمنيات</span><h2>اكتبي أمنية صغيرة</h2><div class="rule"></div>
+   <p class="lead">اكتبي أمنية تحبين تذكّرها، وستظهر في قائمتك على هذه الصفحة.</p></div>
+  <div class="glass wish-box"><div style="font-size:2.3rem">🌠</div><h3>صندوق الأمنيات</h3>
+   <div class="wish-entry"><input id="wishInput" maxlength="120" placeholder="أمنيتي الجميلة هي..." aria-label="أمنيتك">
+    <button class="btn btn-primary" id="addWish">أضيفيها</button></div>
+   <div class="wish-list" id="wishList"></div>
+   <p class="muted">الأمنيات تبقى في الصفحة الحالية فقط ولا تُرسل إلى أي مكان.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="letter">
+ <div class="container">
+  <div class="heading"><span class="kicker">08 / ظرف صغير</span><h2>رسالة داخل ظرف وردي</h2><div class="rule"></div>
+   <p class="lead">اضغطي على الظرف لفتح رسالة قصيرة.</p></div>
+  <div class="envelope-area">
+   <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتحي الظرف">
+    <div class="env-back"></div><div class="env-paper"><div><strong>إلى حبيبتي الغالية ♡</strong>
+     <p>أتمنى لكِ يوماً مليئاً بالبهجة، وأن تجدي دائماً من يقدّر قلبك ويحترم أحلامك.</p></div></div>
+    <div class="env-flap"></div>
+   </div>
+   <button class="btn btn-primary" id="openEnvelope">افتحي الرسالة 💌</button>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="music">
+ <div class="container">
+  <div class="heading"><span class="kicker">09 / نغمة هادئة</span><h2>موسيقى على ذوقك</h2><div class="rule"></div>
+   <p class="lead">يمكنك تشغيل الملف الصوتي الموجود بجانب صفحة الموقع أو إيقافه متى شئتِ.</p></div>
+  <div class="glass music-box"><div class="disc" id="disc">♫</div>
+   <div class="music-copy"><strong>لحظة موسيقية لطيفة</strong><p id="musicStatus">الملف المطلوب: music.mp3</p>
+    <audio id="audio" preload="metadata"><source src="music.mp3" type="audio/mpeg"></audio></div>
+   <div class="music-actions"><button class="btn btn-primary" id="play">▶ تشغيل</button>
+    <button class="btn" id="pause">Ⅱ إيقاف</button><button class="btn" id="mute">🔇 كتم</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="end">
+ <div class="container">
+  <div class="heading"><span class="kicker">10 / نهاية الجولة</span><h2 class="gradient">ابتسامة صغيرة لكِ 💗</h2><div class="rule"></div>
+   <p class="lead">أتمنى أن تكون هذه المساحة قد أضافت شيئاً لطيفاً إلى يومك. تستحقين أياماً جميلة مليئة بالاحترام والفرح والنجاح.</p>
+   <div class="btn-row"><button class="btn btn-primary" id="sparkle">أضيفي نجمة للسماء ✨</button>
+    <button class="btn" id="share">مشاركة الصفحة</button><button class="btn" id="print">طباعة</button></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="container"><div class="rule"></div><div class="heart">♡</div>
+ <p>صُنعت هذه الصفحة لتكون هدية صغيرة مليئة بالبهجة.</p><p>إلى حبيبتي الغالية — بكل الود والتقدير.</p></div></footer>
+</div>
+
+<button class="circle back-top" id="backTop" aria-label="العودة للأعلى">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="تكبير الصورة">
+ <button class="circle lightbox-close" id="closeLightbox" aria-label="إغلاق">×</button>
+ <div class="lightbox-content"><img id="largeImage" alt=""><h3 id="largeTitle"></h3></div>
+</div>
+
+<script>
+/* ============================================================
+   بيانات الصور والرسائل والأسئلة
+   ============================================================ */
+const IMAGE_EXTENSIONS = ["",".jpg",".jpeg",".JPEG",".png",".webp",".JPG",".PNG"];
+const GALLERY = [
+  {
+    "file": "cover",
+    "title": "غلاف الحكاية",
+  },
+  {
+    "file": "castle",
+    "title": "قلعة الأحلام",
+  },
+  {
+    "file": "forest",
+    "title": "غابة الأمنيات",
+  },
+  {
+    "file": "island",
+    "title": "جزيرة الهدوء",
+  },
+  {
+    "file": "library",
+    "title": "مكتبة الحكايات",
+  },
+  {
+    "file": "stars",
+    "title": "سماء الأمنيات",
+  },
+  {
+    "file": "kitty1",
+    "title": "قطة لطيفة 1",
+  },
+  {
+    "file": "kitty2",
+    "title": "قطة لطيفة 2",
+  },
+  {
+    "file": "kitty3",
+    "title": "قطة لطيفة 3",
+  },
+  {
+    "file": "kitty4",
+    "title": "قطة لطيفة 4",
+  },
+  {
+    "file": "kitty5",
+    "title": "قطة لطيفة 5",
+  },
+  {
+    "file": "kitty6",
+    "title": "قطة لطيفة 6",
+  },
+  {
+    "file": "Kitty8",
+    "title": "قطة لطيفة 8",
+  },
+];
+const MESSAGES = [
+  {
+    "title": "يا أجمل صدفة",
+    "text": "من بين تفاصيل الأيام، تبقى بعض الصدف أجمل ما يحدث لنا.",
+  },
+  {
+    "title": "نور يومك",
+    "text": "أتمنى أن يرافق النور قلبك في كل صباح.",
+  },
+  {
+    "title": "ابتسامتك",
+    "text": "ابتسامتك تفصيل لطيف يجعل اللحظة أخف وأجمل.",
+  },
+  {
+    "title": "أنتِ مميزة",
+    "text": "لكِ طريقتك الخاصة التي لا تشبه أحداً.",
+  },
+  {
+    "title": "يا وردة",
+    "text": "أتمنى أن تزهر أيامك بالفرح والطمأنينة.",
+  },
+  {
+    "title": "حضور جميل",
+    "text": "بعض الأشخاص يتركون أثراً جميلاً بمجرد حضورهم.",
+  },
+  {
+    "title": "أمنية اليوم",
+    "text": "أن تجدي اليوم سبباً صغيراً يجعلك سعيدة.",
+  },
+  {
+    "title": "نجمة بعيدة",
+    "text": "حتى النجوم البعيدة تمنح السماء جمالاً؛ ولكل شخص ضوؤه الخاص.",
+  },
+  {
+    "title": "قلبك الجميل",
+    "text": "أتمنى أن يحيط بك دائماً من يقدّر لطفك ويحترمك.",
+  },
+  {
+    "title": "ضحكة من القلب",
+    "text": "أتمنى أن تضحكي اليوم ضحكة صافية بلا سبب سوى الفرح.",
+  },
+  {
+    "title": "تفاصيلك",
+    "text": "في التفاصيل الصغيرة حكايات لا يعرف جمالها إلا من ينتبه لها.",
+  },
+  {
+    "title": "يا جميلة الروح",
+    "text": "الجمال الحقيقي يظهر في اللطف والصدق والروح الطيبة.",
+  },
+  {
+    "title": "أيامك حلوة",
+    "text": "لتكن أيامك مليئة بالمفاجآت اللطيفة والأخبار السعيدة.",
+  },
+  {
+    "title": "رسالة صباح",
+    "text": "صباحك ورد وهدوء وأمنيات تتحقق واحدة تلو الأخرى.",
+  },
+  {
+    "title": "رسالة مساء",
+    "text": "مساؤك دافئ كضوء نافذة في ليلة هادئة.",
+  },
+  {
+    "title": "أنتِ حكاية",
+    "text": "أتمنى أن تكون فصول حكايتك مليئة بالفرح.",
+  },
+  {
+    "title": "وردة صغيرة",
+    "text": "لو كان الفرح وردة، أتمنى أن تمتلئ بها حديقتك.",
+  },
+  {
+    "title": "قمر الليالي",
+    "text": "أتمنى أن تكون لياليك هادئة وأحلامك واسعة.",
+  },
+  {
+    "title": "يا صاحبة الأحلام",
+    "text": "لا تتخلي عن أحلامك؛ فكل خطوة صغيرة تقرّبك منها.",
+  },
+  {
+    "title": "لحظة حلوة",
+    "text": "أتمنى أن تصادفك اليوم لحظة جميلة تبقى في ذاكرتك.",
+  },
+  {
+    "title": "ضحكتك تستحق",
+    "text": "أتمنى أن تجد ابتسامتك أسباباً كثيرة لتظهر.",
+  },
+  {
+    "title": "يا بهجة المكان",
+    "text": "هناك أشخاص يجعلون التفاصيل العادية أكثر لطفاً.",
+  },
+  {
+    "title": "قصة جميلة",
+    "text": "أتمنى أن تكتبي لنفسك قصة مليئة بالنجاحات واللحظات السعيدة.",
+  },
+  {
+    "title": "أنتِ كافية",
+    "text": "لا تحتاجين إلى أن تكوني نسخة من أحد؛ كوني أنتِ كما تحبين.",
+  },
+  {
+    "title": "يا زهرة الربيع",
+    "text": "أتمنى أن يأتيك الفرح كما يأتي الربيع بعد طول انتظار.",
+  },
+  {
+    "title": "قلب مطمئن",
+    "text": "أتمنى أن يهدأ بالك وتطمئن روحك في كل يوم.",
+  },
+  {
+    "title": "أمنية صغيرة",
+    "text": "أن تنتهي كل مخاوفك بخبر جميل.",
+  },
+  {
+    "title": "وقت لنفسك",
+    "text": "خصصي وقتاً لما تحبين؛ فأنتِ تستحقين الراحة والاهتمام.",
+  },
+  {
+    "title": "نجاحك",
+    "text": "أتمنى أن تفرحي بكل إنجاز، مهما بدا صغيراً.",
+  },
+  {
+    "title": "يا ألطف ذكرى",
+    "text": "بعض الذكريات تشبه الأغاني الهادئة؛ تعود فتمنح القلب ابتسامة.",
+  },
+  {
+    "title": "ألوان الفرح",
+    "text": "أتمنى أن يكون يومك لوحة بألوان تحبينها.",
+  },
+  {
+    "title": "سحر البساطة",
+    "text": "أجمل الأشياء أحياناً تكون بسيطة وصادقة.",
+  },
+  {
+    "title": "يا صاحبة الذوق",
+    "text": "لكل شخص لمسته، ولمستك تضيف جمالاً للتفاصيل.",
+  },
+  {
+    "title": "قلب شجاع",
+    "text": "أتمنى أن تثقي بقدرتك على تجاوز الأيام الصعبة.",
+  },
+  {
+    "title": "يا نجمة",
+    "text": "لا تنسي أن لكِ مكاناً مضيئاً في هذا العالم.",
+  },
+  {
+    "title": "أحلامك كبيرة",
+    "text": "امشي نحو أحلامك بهدوء وثقة، فكل بداية تستحق المحاولة.",
+  },
+  {
+    "title": "فرح قريب",
+    "text": "لعلّ أجمل الأخبار في طريقها إليك.",
+  },
+  {
+    "title": "أنتِ تستحقين",
+    "text": "تستحقين الاحترام واللطف والاهتمام في كل وقت.",
+  },
+  {
+    "title": "يا رقيقة",
+    "text": "الرقة ليست ضعفاً؛ إنها طريقة جميلة لرؤية العالم.",
+  },
+  {
+    "title": "صباحك ورد",
+    "text": "ليكن صباحك بداية لطيفة ليوم أجمل.",
+  },
+  {
+    "title": "مساحة فرح",
+    "text": "أتمنى أن يكون في يومك مكان للضحك واللعب والراحة.",
+  },
+  {
+    "title": "يا حلوة الأيام",
+    "text": "أتمنى أن تحمل لك الأيام القادمة خيراً وراحة.",
+  },
+  {
+    "title": "لحن جميل",
+    "text": "بعض الأشخاص يشبهون لحناً لطيفاً يبقى في الذاكرة.",
+  },
+  {
+    "title": "قمر ونجوم",
+    "text": "ليلتك هادئة وسماء أحلامك مليئة بالنجوم.",
+  },
+  {
+    "title": "أنتِ فريدة",
+    "text": "لا يوجد أحد يملك نفس تفاصيلك؛ وهذا وحده شيء جميل.",
+  },
+  {
+    "title": "فرحة مفاجئة",
+    "text": "أتمنى أن تفاجئك الحياة بشيء تحبينه.",
+  },
+  {
+    "title": "أجمل الأمنيات",
+    "text": "أن تنالي ما تتمنين، وأن يكون القادم أحنّ وأجمل.",
+  },
+  {
+    "title": "وقت الضحك",
+    "text": "لا تنسي أن تمنحي نفسك فرصة للمرح والضحك.",
+  },
+  {
+    "title": "زهرة نادرة",
+    "text": "لكل زهرة جمالها، ولكل إنسان طريقته في التألق.",
+  },
+  {
+    "title": "خطواتك",
+    "text": "كل خطوة تقومين بها نحو هدفك تستحق الفخر.",
+  },
+  {
+    "title": "هدية اليوم",
+    "text": "هذه الصفحة هدية صغيرة، وأتمنى أن ترسم ابتسامة على وجهك.",
+  },
+  {
+    "title": "أنتِ الحكاية اللطيفة",
+    "text": "هناك تفاصيل لا تحتاج إلى شرح؛ يكفي أنها تجعل اليوم أجمل.",
+  },
+  {
+    "title": "يا بسمة",
+    "text": "أتمنى أن تبقى البسمة قريبة منك.",
+  },
+  {
+    "title": "أمانيك",
+    "text": "أتمنى أن تتحول أمنياتك الجميلة إلى واقع.",
+  },
+  {
+    "title": "دفء الكلمات",
+    "text": "الكلمة اللطيفة قد تجعل يوماً عادياً يوماً مميزاً.",
+  },
+  {
+    "title": "يا فراشة",
+    "text": "حلّقي نحو ما تحبين، وخذي وقتك في اكتشاف العالم.",
+  },
+  {
+    "title": "قلبك يستاهل",
+    "text": "أتمنى أن تجدي دائماً من يعاملك بلطف وصدق.",
+  },
+  {
+    "title": "نجمة المساء",
+    "text": "ليكن ختام يومك راحة ورضاً وابتسامة.",
+  },
+  {
+    "title": "ضحكة جديدة",
+    "text": "ربما يحمل الغد موقفاً صغيراً يجعلك تضحكين كثيراً.",
+  },
+  {
+    "title": "أنتِ مصدر بهجة",
+    "text": "وجود الأشخاص اللطفاء يجعل العالم أكثر جمالاً.",
+  },
+  {
+    "title": "يا أميرة الأحلام",
+    "text": "أتمنى أن تكون أحلامك واسعة مثل السماء.",
+  },
+  {
+    "title": "لحظات ذهبية",
+    "text": "اجمعي اللحظات التي تجعلك سعيدة، فهي كنوز صغيرة.",
+  },
+  {
+    "title": "ورد وفل",
+    "text": "أتمنى أن يمر يومك برائحة الورد وخفة النسيم.",
+  },
+  {
+    "title": "قلب من نور",
+    "text": "أتمنى أن يبقى داخلك ضوء يرشدك إلى ما يسعدك.",
+  },
+  {
+    "title": "كل التوفيق",
+    "text": "أتمنى لك النجاح في دراستك وكل ما تسعين إليه.",
+  },
+  {
+    "title": "يا صاحبة الابتسامة",
+    "text": "لا تسمحي لضجيج اليوم أن يسرق منك لحظات الفرح.",
+  },
+  {
+    "title": "حكاية قمر",
+    "text": "في كل ليلة فرصة لحلم جديد وبداية مختلفة.",
+  },
+  {
+    "title": "الفرح حقك",
+    "text": "من حقك أن تفرحي وأن تختاري ما يناسبك.",
+  },
+  {
+    "title": "أنتِ قوية",
+    "text": "تذكري أنك قادرة على التعلم والنمو وتجاوز الصعاب.",
+  },
+  {
+    "title": "هدوء جميل",
+    "text": "أتمنى أن تجدي في يومك ركناً هادئاً يشبهك.",
+  },
+  {
+    "title": "يا وردة القلب",
+    "text": "أتمنى أن تحيط بك المحبة والاحترام دائماً.",
+  },
+  {
+    "title": "أحلى مفاجأة",
+    "text": "أجمل المفاجآت هي التي تأتي دون انتظار.",
+  },
+  {
+    "title": "ضحكة ونجمة",
+    "text": "هذه رسالة صغيرة تقول: أتمنى لك يوماً رائعاً.",
+  },
+  {
+    "title": "أنتِ تستحقين الفرح",
+    "text": "ليس عليكِ فعل شيء لتستحقي اللطف؛ أنتِ تستحقينه دائماً.",
+  },
+  {
+    "title": "أيام الربيع",
+    "text": "ليزهر في حياتك كل ما تحبين.",
+  },
+  {
+    "title": "يا جميلة الحضور",
+    "text": "وجودك في أي مكان قد يضيف إليه لمسة خاصة.",
+  },
+  {
+    "title": "حلمك ينتظرك",
+    "text": "استمري في المحاولة، ولا تستصغري أي تقدم.",
+  },
+  {
+    "title": "وردة الصباح",
+    "text": "صباحك بداية جديدة مليئة بالاحتمالات الجميلة.",
+  },
+  {
+    "title": "نسمة هادئة",
+    "text": "أتمنى أن تمر عليك الأيام بخفة النسيم.",
+  },
+  {
+    "title": "يا حلوة الروح",
+    "text": "اللطف الذي تمنحينه للعالم يستحق أن يعود إليك.",
+  },
+  {
+    "title": "قصة من نور",
+    "text": "اجعلي كل يوم صفحة تكتبين فيها شيئاً تحبينه.",
+  },
+  {
+    "title": "نجاح وفرح",
+    "text": "أتمنى أن تجتمع لك الراحة والنجاح والفرح.",
+  },
+  {
+    "title": "أمنية المساء",
+    "text": "أن تنامي وقلبك مطمئن وتستيقظي على خبر جميل.",
+  },
+  {
+    "title": "ابتسامة صغيرة",
+    "text": "هذه ابتسامة مكتوبة، أتمنى أن تصلك كما هي.",
+  },
+  {
+    "title": "أنتِ كنز",
+    "text": "لكل شخص قيمته التي لا تقاس بالمقارنة مع الآخرين.",
+  },
+  {
+    "title": "وقت ممتع",
+    "text": "أتمنى أن تجدي وقتاً للأشياء التي تحبينها حقاً.",
+  },
+  {
+    "title": "يا نجمة الصباح",
+    "text": "ابدئي يومك بثقة، فهناك أشياء جميلة تنتظرك.",
+  },
+  {
+    "title": "زهرة الأمل",
+    "text": "حتى بعد الأيام المتعبة، يمكن أن تنمو بدايات جميلة.",
+  },
+  {
+    "title": "يا أغلى لحظة",
+    "text": "اللحظات الجميلة تستحق أن نحتفظ بها في القلب.",
+  },
+  {
+    "title": "ألطف أمنية",
+    "text": "أن تكوني بخير، وأن تجدي دائماً ما يطمئنك.",
+  },
+  {
+    "title": "قلب سعيد",
+    "text": "أتمنى أن يمتلئ قلبك بالرضا والسكينة.",
+  },
+  {
+    "title": "يا صاحبة الأحلام الوردية",
+    "text": "لا تتوقفي عن رسم المستقبل الذي تتمنينه.",
+  },
+  {
+    "title": "فرح بلا سبب",
+    "text": "أتمنى أن تضحكي اليوم لمجرد أنك سعيدة.",
+  },
+  {
+    "title": "أنتِ جميلة بطريقتك",
+    "text": "تفردك أجمل من أي محاولة للتشبه بالآخرين.",
+  },
+  {
+    "title": "حلوة التفاصيل",
+    "text": "كل تفصيل تحبينه يستحق أن تمنحيه وقتاً.",
+  },
+  {
+    "title": "يا وردة المساء",
+    "text": "أتمنى أن ينتهي يومك بأجمل شعور.",
+  },
+  {
+    "title": "نجوم الأمنيات",
+    "text": "اختاري أمنية، وابدئي بخطوة صغيرة نحوها.",
+  },
+  {
+    "title": "أيام مليئة",
+    "text": "أتمنى أن تمتلئ أيامك بالإنجازات والضحكات.",
+  },
+  {
+    "title": "رسالة خاصة",
+    "text": "لا تنسي أن تعاملي نفسك باللطف نفسه الذي تمنحينه للآخرين.",
+  },
+  {
+    "title": "نور الطريق",
+    "text": "أتمنى أن تجدي الطريق الذي يناسب قلبك وأحلامك.",
+  },
+  {
+    "title": "ضحكة صافية",
+    "text": "لتكن ضحكتك اليوم أعلى من كل ما أزعجك.",
+  },
+  {
+    "title": "يا أجمل حضور",
+    "text": "الاحترام والصدق يجعلان كل علاقة أجمل.",
+  },
+  {
+    "title": "هدية بسيطة",
+    "text": "صنعت هذه المساحة لتكون مفاجأة لطيفة لك.",
+  },
+  {
+    "title": "قمر جميل",
+    "text": "أتمنى أن يكون ليلك هادئاً وأحلامك سعيدة.",
+  },
+  {
+    "title": "كل يوم أجمل",
+    "text": "لعل القادم يحمل لك فرصاً وأخباراً أجمل.",
+  },
+  {
+    "title": "أنتِ تستحقين الأفضل",
+    "text": "أتمنى أن تختاري دائماً ما يحفظ راحتك وكرامتك.",
+  },
+  {
+    "title": "آخر رسالة",
+    "text": "شكراً لأنك وصلتِ إلى هنا؛ أتمنى أن يكون يومك جميلاً.",
+  },
+];
+const QUIZ = [
+  { question: "لو كان يومك لوناً، ماذا تختارين؟", options: ["وردي", "بنفسجي", "أزرق سماوي", "ذهبي"] },
+  { question: "أي مكان تختارين لساعة هدوء؟", options: ["حديقة مزهرة", "شاطئ هادئ", "مكتبة دافئة", "سماء مليئة بالنجوم"] },
+  { question: "أي حلوى تفضلين؟", options: ["شوكولاتة", "فراولة", "كعكة", "آيس كريم"] },
+  { question: "أي وقت تحبين أكثر؟", options: ["الصباح", "الغروب", "المساء", "منتصف الليل"] },
+  { question: "أي زهرة تختارين؟", options: ["وردة", "توليب", "ياسمين", "لافندر"] },
+  { question: "ما نوع المفاجآت المفضل؟", options: ["رسالة لطيفة", "هدية صغيرة", "نزهة جميلة", "لعبة مضحكة"] },
+  { question: "أي حيوان لطيف تختارين؟", options: ["قطة", "أرنب", "فراشة", "باندا"] },
+  { question: "أي منظر يريحك؟", options: ["مطر خلف النافذة", "بحر هادئ", "غابة خضراء", "نجوم متلألئة"] },
+  { question: "أي موسيقى تناسب مزاجك؟", options: ["هادئة", "مرحة", "بيانو", "موسيقى أفلام"] },
+  { question: "أي نشاط تختارين؟", options: ["رسم", "قراءة", "تصوير", "طبخ"] },
+  { question: "أي فصل تحبين؟", options: ["الربيع", "الصيف", "الخريف", "الشتاء"] },
+  { question: "ما الهدية الألطف؟", options: ["كتاب", "وردة", "رسالة مكتوبة", "شيء صنع باليد"] },
+  { question: "أي مشروب تختارين؟", options: ["عصير فراولة", "شوكولاتة ساخنة", "ليمون بالنعناع", "عصير برتقال"] },
+  { question: "أي رحلة تحلمين بها؟", options: ["مدينة قديمة", "شاطئ", "جبال", "مدينة ألعاب"] },
+  { question: "أي شخصية كرتونية تفضلين؟", options: ["شخصية مرحة", "شخصية شجاعة", "شخصية ذكية", "شخصية لطيفة"] },
+  { question: "أي سماء تختارين؟", options: ["شروق", "غروب", "قوس قزح", "سماء صافية"] },
+  { question: "أي كلمة تحبين سماعها؟", options: ["أحسنتِ", "أنتِ مميزة", "أنا أقدّرك", "أتمنى لك يوماً جميلاً"] },
+  { question: "أي ركن في البيت تحبين؟", options: ["قرب النافذة", "المكتبة", "الشرفة", "الحديقة"] },
+  { question: "ما نوع الصور المفضل؟", options: ["طبيعة", "قطط", "سماء", "أماكن جميلة"] },
+  { question: "أي لون للنجوم؟", options: ["ذهبي", "فضي", "وردي", "أبيض"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] },
+  { question: "اختاري شيئاً يبهجك الآن؟", options: ["ابتسامة", "أغنية", "رسالة", "مفاجأة"] },
+  { question: "أي أجواء تختارين؟", options: ["هادئة", "مليئة بالألوان", "مرحة", "خيالية"] },
+  { question: "ما الذي يضيف جمالاً لليوم؟", options: ["كلمة طيبة", "إنجاز صغير", "وقت ممتع", "راحة"] },
+  { question: "أي رمز يعجبك؟", options: ["قلب", "نجمة", "زهرة", "قمر"] },
+  { question: "أي رحلة قصيرة تختارين؟", options: ["حديقة", "متحف", "شاطئ", "مقهى لطيف"] }
+];
+const MEMORY_SYMBOLS = ["💗","🌷","🌙","🦋","🍓","⭐"];
+const WHEEL_TEXT = [
+ "ابتسمي لنفسك الآن؛ تستحقين يوماً جميلاً.",
+ "اختاري أغنية تحبينها واستمتعي بها.",
+ "خذي استراحة صغيرة مع مشروبك المفضل.",
+ "ارسمي زهرة صغيرة أو اكتبي كلمة جميلة.",
+ "تذكري إنجازاً صغيراً تفخرين به.",
+ "أرسلي كلمة طيبة لشخص تحبينه.",
+ "اختاري صورة جميلة واحتفظي بها كذكرى.",
+ "أتمنى لك مفاجأة سعيدة اليوم."
+];
+
+/* ============================================================
+   اختصارات وأدوات
+   ============================================================ */
+const el = (id) => document.getElementById(id);
+function toast(message){
+ const box=el("toast");box.textContent=message;box.classList.add("show");
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>box.classList.remove("show"),2500);
+}
+function escapeText(value){
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function randomNumber(max){return Math.floor(Math.random()*max);}
+function shuffled(array){
+ const copy=[...array];
+ for(let i=copy.length-1;i>0;i--){const j=randomNumber(i+1);[copy[i],copy[j]]=[copy[j],copy[i]];}
+ return copy;
+}
+
+/* ============================================================
+   الصور — دعم JPG و JPEG و PNG و WEBP
+   ============================================================ */
+function findImage(base,success,failure){
+ const candidates=IMAGE_EXTENSIONS.map(ext=>base+ext);let index=0;
+ function next(){
+  if(index>=candidates.length){if(failure)failure();return;}
+  const source=candidates[index++];const image=new Image();
+  image.onload=()=>success(source);image.onerror=next;image.src=source;
+ }
+ next();
+}
+function buildGallery(){
+ const grid=el("galleryGrid");grid.innerHTML="";
+ GALLERY.forEach(item=>{
+  const card=document.createElement("article");card.className="photo";card.tabIndex=0;
+  card.setAttribute("role","button");card.setAttribute("aria-label","عرض "+item.title);
+  const visual=document.createElement("div");visual.className="photo-visual";
+  visual.innerHTML="<div class='photo-placeholder'><div style='font-size:2.4rem'>✧</div><b>"+escapeText(item.title)+"</b><small>جارٍ تحميل الصورة...</small></div>";
+  const caption=document.createElement("div");caption.className="photo-caption";
+  caption.innerHTML="<strong>"+escapeText(item.title)+"</strong><small>لحظة جميلة من الألبوم</small>";
+  card.append(visual,caption);grid.appendChild(card);
+  findImage(item.file,source=>{
+   const image=document.createElement("img");image.src=source;image.alt=item.title;image.loading="lazy";
+   visual.replaceChildren(image);card.dataset.src=source;
+  },()=>{
+   visual.innerHTML="<div class='photo-placeholder'><div style='font-size:2.4rem'>🖼️</div><b>"+escapeText(item.file)+"</b><small>لم يتم العثور على الملف</small></div>";
+  });
+  const open=()=>openPhoto(card.dataset.src||"",item.title);
+  card.addEventListener("click",open);
+  card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});
+ });
+}
+function openPhoto(source,title){
+ if(!source){toast("الصورة غير متوفرة؛ تحققي من اسمها.");return;}
+ el("largeImage").src=source;el("largeImage").alt=title;el("largeTitle").textContent=title;
+ el("lightbox").classList.add("open");el("closeLightbox").focus();
+}
+function closePhoto(){el("lightbox").classList.remove("open");el("largeImage").src="";}
+
+/* ============================================================
+   الرسائل — عرض وبحث واختيار عشوائي
+   ============================================================ */
+let currentMessage=MESSAGES[0];
+function showRandomMessage(){
+ currentMessage=MESSAGES[randomNumber(MESSAGES.length)];
+ el("randomTitle").textContent=currentMessage.title;
+ el("randomText").textContent=currentMessage.text;
+ el("randomCount").textContent="رسالة من أصل "+MESSAGES.length;
+}
+function renderMessages(term=""){
+ const query=term.trim().toLocaleLowerCase("ar");
+ const list=MESSAGES.filter(item=>(item.title+" "+item.text).toLocaleLowerCase("ar").includes(query));
+ const grid=el("messageGrid");grid.innerHTML="";
+ list.forEach((item,index)=>{
+  const card=document.createElement("article");card.className="glass message";
+  card.innerHTML="<small>بطاقة "+String(index+1).padStart(3,"0")+"</small><h3>"+escapeText(item.title)+"</h3><p>"+escapeText(item.text)+"</p>";
+  grid.appendChild(card);
+ });
+ el("messageCount").textContent="البطاقات المعروضة: "+list.length+" من "+MESSAGES.length;
+ if(!list.length)grid.innerHTML="<p class='center muted'>لم نعثر على بطاقة بهذه الكلمة.</p>";
+}
+
+/* ============================================================
+   لعبة الذاكرة
+   ============================================================ */
+let memoryDeck=[],firstCard=null,lockBoard=false,moves=0,pairs=0;
+function startMemory(){
+ memoryDeck=shuffled([...MEMORY_SYMBOLS,...MEMORY_SYMBOLS]);firstCard=null;lockBoard=false;moves=0;pairs=0;
+ el("moves").textContent="0";el("pairs").textContent="0";el("memoryStatus").textContent="بالتوفيق! اكتشفي الأزواج الستة.";
+ const board=el("memory");board.innerHTML="";
+ memoryDeck.forEach((symbol,index)=>{
+  const button=document.createElement("button");button.type="button";button.textContent="؟";
+  button.dataset.symbol=symbol;button.dataset.index=index;button.setAttribute("aria-label","بطاقة مخفية");
+  button.addEventListener("click",()=>flipCard(button));board.appendChild(button);
+ });
+}
+function flipCard(button){
+ if(lockBoard||button.classList.contains("done")||button.classList.contains("open"))return;
+ button.classList.add("open");button.textContent=button.dataset.symbol;
+ if(!firstCard){firstCard=button;return;}
+ const a=firstCard,b=button;firstCard=null;moves++;el("moves").textContent=moves;
+ if(a.dataset.symbol===b.dataset.symbol){
+  a.classList.add("done");b.classList.add("done");pairs++;el("pairs").textContent=pairs;
+  if(pairs===MEMORY_SYMBOLS.length){el("memoryStatus").textContent="أحسنتِ! وجدتِ كل الأزواج في "+moves+" حركة. 🎉";toast("فزتِ في لعبة ذاكرة القلوب!");}
+ }else{
+  lockBoard=true;setTimeout(()=>{[a,b].forEach(card=>{card.classList.remove("open");card.textContent="؟";});lockBoard=false;},850);
+ }
+}
+
+/* ============================================================
+   لعبة التقاط النجوم — 20 ثانية
+   ============================================================ */
+let score=0,seconds=20,catchTimer=null,spawnTimer=null,catchRunning=false;
+function stopCatch(){
+ catchRunning=false;clearInterval(catchTimer);clearInterval(spawnTimer);
+ el("catchArea").querySelectorAll(".target").forEach(node=>node.remove());
+}
+function spawnTarget(){
+ if(!catchRunning)return;
+ const area=el("catchArea"),target=document.createElement("button");target.className="target";
+ target.type="button";target.textContent=["⭐","💗","✨"][randomNumber(3)];
+ target.style.left=randomNumber(Math.max(1,area.clientWidth-55))+"px";
+ target.style.top=randomNumber(Math.max(1,area.clientHeight-55))+"px";
+ target.addEventListener("click",()=>{if(!catchRunning)return;score++;el("score").textContent=score;target.remove();spawnTarget();});
+ area.appendChild(target);setTimeout(()=>target.remove(),1400);
+}
+function startCatch(){
+ stopCatch();score=0;seconds=20;catchRunning=true;el("score").textContent="0";el("time").textContent="20";
+ el("catchInstruction").textContent="انطلقي! التقطي أكبر عدد من النجوم.";
+ spawnTarget();spawnTimer=setInterval(spawnTarget,850);
+ catchTimer=setInterval(()=>{
+  seconds--;el("time").textContent=seconds;
+  if(seconds<=0){stopCatch();el("catchInstruction").textContent="انتهى الوقت! مجموع نقاطك: "+score+" ⭐";toast("جميل! جمعتِ "+score+" نقطة.");}
+ },1000);
+}
+
+/* ============================================================
+   عجلة المفاجآت
+   ============================================================ */
+let wheelRotation=0,wheelBusy=false;
+function spinWheel(){
+ if(wheelBusy)return;wheelBusy=true;const chosen=randomNumber(WHEEL_TEXT.length);
+ wheelRotation+=1800+(360-chosen*45-22.5);el("wheel").style.transform="rotate("+wheelRotation+"deg)";
+ el("wheelResult").textContent="العجلة تدور...";
+ setTimeout(()=>{el("wheelResult").textContent=WHEEL_TEXT[chosen];wheelBusy=false;},3300);
+}
+
+/* ============================================================
+   اختبار الذوق — عشر جولات
+   ============================================================ */
+let quizIndex=0,quizAnswers=[];
+function drawQuiz(){
+ const question=QUIZ[quizIndex];el("quizStep").textContent="السؤال "+(quizIndex+1)+" من 10";
+ el("question").textContent=question.question;el("quizBar").style.width=(quizIndex/10*100)+"%";
+ el("quizResult").textContent="";const box=el("answers");box.innerHTML="";
+ question.options.forEach(answer=>{
+  const button=document.createElement("button");button.type="button";button.textContent=answer;
+  button.addEventListener("click",()=>answerQuiz(answer));box.appendChild(button);
+ });
+}
+function answerQuiz(answer){
+ quizAnswers.push(answer);el("answers").querySelectorAll("button").forEach(button=>{
+  button.disabled=true;if(button.textContent===answer)button.classList.add("chosen");
+ });
+ if(quizIndex<9){el("quizResult").textContent="اختيار جميل! إلى السؤال التالي.";
+  setTimeout(()=>{quizIndex++;drawQuiz();},600);
+ }else{el("quizBar").style.width="100%";el("quizStep").textContent="اكتمل الاختبار";
+  el("question").textContent="انتهت الجولة! 🎉";el("answers").innerHTML="";
+  el("quizResult").textContent="اختياراتك جميلة ومتنوعة. نتمنى أن تكون الجولة قد أضافت بعض المرح إلى يومك.";
+ }
+}
+function resetQuiz(){quizIndex=0;quizAnswers=[];drawQuiz();}
+
+/* ============================================================
+   صندوق الأمنيات
+   ============================================================ */
+let wishes=[];
+function renderWishes(){
+ const list=el("wishList");list.innerHTML="";
+ if(!wishes.length){list.innerHTML="<p class='muted'>لم تضيفي أمنية بعد. اكتبي أول أمنية جميلة.</p>";return;}
+ wishes.forEach((wish,index)=>{
+  const row=document.createElement("div");row.className="wish-row";
+  const text=document.createElement("span");text.textContent="🌟 "+wish;
+  const remove=document.createElement("button");remove.type="button";remove.textContent="حذف";
+  remove.addEventListener("click",()=>{wishes.splice(index,1);renderWishes();});
+  row.append(text,remove);list.appendChild(row);
+ });
+}
+function addWish(){
+ const input=el("wishInput"),value=input.value.trim();
+ if(!value){toast("اكتبي أمنية أولاً.");input.focus();return;}
+ wishes.push(value);input.value="";renderWishes();toast("أضيفت أمنيتك إلى الصندوق.");
+}
+
+/* ============================================================
+   الظرف الوردي
+   ============================================================ */
+function toggleEnvelope(){
+ const envelope=el("envelope");envelope.classList.toggle("open");
+ el("openEnvelope").textContent=envelope.classList.contains("open")?"إغلاق الظرف 💌":"افتحي الرسالة 💌";
+}
+
+/* ============================================================
+   الموسيقى
+   ============================================================ */
+function setupMusic(){
+ const audio=el("audio");
+ el("play").addEventListener("click",async()=>{
+  try{await audio.play();el("disc").classList.add("playing");el("musicStatus").textContent="الموسيقى تعمل الآن.";}
+  catch(error){el("musicStatus").textContent="تأكدي من وجود music.mp3 بجانب ملف الموقع.";toast("تعذر تشغيل الموسيقى.");}
+ });
+ el("pause").addEventListener("click",()=>{audio.pause();el("disc").classList.remove("playing");el("musicStatus").textContent="تم إيقاف الموسيقى مؤقتاً.";});
+ el("mute").addEventListener("click",()=>{audio.muted=!audio.muted;el("mute").textContent=audio.muted?"🔊 إلغاء الكتم":"🔇 كتم";});
+ audio.addEventListener("ended",()=>el("disc").classList.remove("playing"));
+}
+
+/* ============================================================
+   النجوم والقلوب الطائرة
+   ============================================================ */
+function createSky(){
+ const sky=el("sky");
+ for(let i=0;i<65;i++){
+  const star=document.createElement("span");star.className="sky-star";
+  star.style.left=Math.random()*100+"%";star.style.top=Math.random()*100+"%";
+  star.style.animationDelay=Math.random()*4+"s";star.style.animationDuration=(2+Math.random()*4)+"s";
+  sky.appendChild(star);
+ }
+}
+function addFloating(){
+ const item=document.createElement("span");item.className="float-symbol";
+ item.textContent=["♡","♥","✧","⭐","🌸"][randomNumber(5)];
+ item.style.left=Math.random()*100+"%";item.style.fontSize=(14+Math.random()*22)+"px";
+ item.style.animationDuration=(8+Math.random()*8)+"s";el("sky").appendChild(item);
+ setTimeout(()=>item.remove(),17000);
+}
+
+/* ============================================================
+   التنقل والثيم والتمرير
+   ============================================================ */
+function setupNavigation(){
+ const nav=el("nav"),menu=el("menu");
+ menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
+ nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>nav.classList.remove("open")));
+ const sections=[...document.querySelectorAll("main section[id]")];
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(!entry.isIntersecting)return;
+  nav.querySelectorAll("a").forEach(link=>link.classList.toggle("active",link.hash==="#"+entry.target.id));
+ }),{rootMargin:"-35% 0px -55% 0px"});
+ sections.forEach(section=>observer.observe(section));
+}
+function setupTheme(){
+ el("theme").addEventListener("click",()=>{
+  document.body.classList.toggle("light-theme");const light=document.body.classList.contains("light-theme");
+  el("theme").textContent=light?"☀":"☾";toast(light?"تم تغيير ألوان الصفحة.":"عادت الألوان الأصلية.");
+ });
+}
+function setupScroll(){
+ function update(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  el("progressFill").style.width=(max>0?scrollY/max*100:0)+"%";
+  el("backTop").classList.toggle("visible",scrollY>450);
+ }
+ addEventListener("scroll",update,{passive:true});update();
+ el("backTop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+}
+
+/* ============================================================
+   أزرار الصفحة والمشاركة
+   ============================================================ */
+async function sharePage(){
+ const data={title:document.title,text:"أشارك معك هذه الصفحة اللطيفة.",url:location.href};
+ if(navigator.share){try{await navigator.share(data);}catch(error){if(error.name!=="AbortError")toast("تعذرت المشاركة.");}}
+ else toast("يمكنك نسخ رابط الصفحة من شريط العنوان.");
+}
+function setupButtons(){
+ el("surpriseTop").addEventListener("click",()=>{showRandomMessage();el("surprise").scrollIntoView({behavior:"smooth"});});
+ el("nextMessage").addEventListener("click",showRandomMessage);
+ el("copyMessage").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(currentMessage.title+"\n"+currentMessage.text);toast("تم نسخ الرسالة.");}
+  catch(error){toast("النسخ غير متاح في هذا المتصفح.");}
+ });
+ el("search").addEventListener("input",event=>renderMessages(event.target.value));
+ el("clearSearch").addEventListener("click",()=>{el("search").value="";renderMessages("");});
+ el("randomCard").addEventListener("click",()=>{
+  const item=MESSAGES[randomNumber(MESSAGES.length)];toast(item.title+" — "+item.text);
+ });
+ el("restartMemory").addEventListener("click",startMemory);
+ el("startCatch").addEventListener("click",startCatch);
+ el("spin").addEventListener("click",spinWheel);
+ el("restartQuiz").addEventListener("click",resetQuiz);
+ el("addWish").addEventListener("click",addWish);
+ el("wishInput").addEventListener("keydown",event=>{if(event.key==="Enter")addWish();});
+ el("openEnvelope").addEventListener("click",toggleEnvelope);
+ el("envelope").addEventListener("click",toggleEnvelope);
+ el("envelope").addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();toggleEnvelope();}});
+ el("sparkle").addEventListener("click",()=>{addFloating();toast("أضفنا نجمة صغيرة إلى السماء ✨");});
+ el("share").addEventListener("click",sharePage);
+ el("print").addEventListener("click",()=>print());
+ el("closeLightbox").addEventListener("click",closePhoto);
+ el("lightbox").addEventListener("click",event=>{if(event.target===el("lightbox"))closePhoto();});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")closePhoto();});
+}
+
+/* ============================================================
+   تشغيل جميع المكونات
+   ============================================================ */
+function initializeWebsite(){
+ buildGallery();
+ renderMessages();
+ showRandomMessage();
+ startMemory();
+ drawQuiz();
+ renderWishes();
+ createSky();
+ setupNavigation();
+ setupTheme();
+ setupScroll();
+ setupMusic();
+ setupButtons();
+ setInterval(addFloating,4300);
+}
+document.addEventListener("DOMContentLoaded",initializeWebsite);
+</script>
+
+<!--
+دليل الملفات:
+ضع هذه الملفات في مجلد واحد:
+habibati_romantic_world.html
+cover.JPEG
+castle.JPEG
+forest.JPEG
+island.JPEG
+library.JPEG
+stars.JPEG
+kitty1.png
+kitty2.png
+kitty3.png
+kitty4.png
+kitty5.png
+kitty6.png
+Kitty8.png
+music.mp3
+
+دعم الصور:
+.jpg و .jpeg و .JPEG و .png و .webp و .JPG و .PNG
+الاسم الأساسي في GALLERY هو دون الامتداد.
+مثال: cover سيبحث عن cover ثم cover.jpg ثم cover.jpeg ثم cover.JPEG ثم cover.png ثم cover.webp ثم cover.JPG ثم cover.PNG.
+
+تخصيص الرسائل:
+ابحث عن const MESSAGES وأضف عنصراً جديداً ببنية title و text.
+تخصيص الصور:
+ابحث عن const GALLERY وأضف file و title.
+تخصيص الاختبار:
+ابحث عن const QUIZ وأضف سؤالاً وأربع إجابات.
+تخصيص الموسيقى:
+غيّر src داخل audio إذا كان اسم الملف مختلفاً.
+تغيير الألوان:
+عدّل المتغيرات داخل :root في أول CSS.
+الخصوصية:
+الأمنيات مؤقتة في الصفحة ولا تُرسل إلى أي جهة.
+لا يوجد تسجيل دخول ولا طلب معلومات شخصية ولا إرسال تلقائي.
+التوافق:
+الملف مستقل ولا يحتاج مكتبات أو اتصال إنترنت.
+افتح الملف بمتصفح حديث وليس بعارض النصوص.
+-->
+</body>
+
+<!-- فهرس: 1 الهوية البصرية | 2 الواجهة | 3 معرض الصور | 4 بطاقات الرسائل | 5 ذاكرة القلوب | 6 التقاط النجوم | 7 عجلة المفاجآت | 8 اختبار الذوق | 9 صندوق الأمنيات | 10 الظرف | 11 الموسيقى | 12 التنقل | 13 أدوات الصفحة -->
+</html>
